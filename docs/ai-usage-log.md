@@ -13,11 +13,11 @@
 | - | - | - | - |  
 | **Member** |  **Role** |  **AI tools used** |  **Artifacts where AI assisted** |  
 | Vicente Contreras |  Project Manager |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account) |  
-| Nelson Sandoval |  UX/UI Designer |  Claude (Anthropic) and Gemini (Google) |  AI-01 (Gemini, generic wireframe kit, not used as screens) and the team-level entries AI-02 to AI-10 (shared project account); AI-11 (Claude Code) |  
+| Nelson Sandoval |  UX/UI Designer |  Claude (Anthropic) and Gemini (Google) |  AI-01 (Gemini, generic wireframe kit, not used as screens) and the team-level entries AI-02 to AI-10 (shared project account); AI-11 and AI-12 (Claude Code) |  
 | Arturo Rivas |  UX Researcher / Analyst |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account) |  
   
    
-The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11 was run by Nelson Sandoval with Claude Code.  
+The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11 and AI-12 were run by Nelson Sandoval with Claude Code.  
   
 ---  
 **2. Entries**  
@@ -212,6 +212,18 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
   
    
   
+**AI-12 · Wording change on the older adult's screens (Hito 2)**  
+  
+| **Field** | **Detail** |  
+| - | - |  
+| **Date** | 2026-12-16 |  
+| **Tool** | Claude Code (Anthropic), with edit access to the team's Figma file and to the local copy of this repository |  
+| **Used by** | Nelson Sandoval |  
+| **What was asked** | To replace the word *pedido* on the older adult's screens, because it can be confused with an order in a shopping app, and to say before editing whether *solicitud* or another word was better. After the approval, to update the images, the PDF and the texts of this repository |  
+| **What the AI produced** | A proposal with the new texts and the change on the page *Wireframes v3*: `A4` ("¿Pedimos la ayuda?", button "Sí, pedir ayuda"), `A5` ("Listo, ya pediste ayuda"), `E3`, the status line of `C4` ("Enviado → Confirmado → Listo") and the two quotes on the sheet "Evolución v2 → v3". Then the new image sheets, the PDF, the README texts and this entry |  
+| **Decisions** | (1) Nelson rejected *pedido* because it suggests a purchase. (2) Nelson accepted the AI's proposal to use *ayuda*, the word of the Home button, instead of *solicitud*, which sounds like paperwork for an older adult. (3) The volunteer and coordinator screens keep *solicitud* |  
+| **Verification** | The four changed screens were checked visually in Figma (no clipped or overflowing text). A version was saved in Figma before editing. **Not tested with users** |  
+  
 ---  
 **3. Artifacts: where AI was used**  
   
@@ -224,16 +236,16 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
 | Customer Journey Map |  4.2 |  Yes, visual layout only |  AI-05 |  
 | Navigation flow diagram |  5.1 |  No, the team's own work |    |  
 | Navigation flow diagram v3 (SVG, PNG and PDF) |  5.1 |  **Yes**, drawn by script from the prototype links, based on the version 2 diagram |  AI-11 |  
-| Hi-fi v3 image sheets and PDF (`assets/wireframes-hi-fi-v3-*`, `docs/wireframes-hi-fi-v3-es.pdf`) |  7.1 |  **Yes**, assembled from screenshots of the team's Figma file |  AI-11 |  
+| Hi-fi v3 image sheets and PDF (`assets/wireframes-hi-fi-v3-*`, `docs/wireframes-hi-fi-v3-es.pdf`) |  7.1 |  **Yes**, assembled from screenshots of the team's Figma file |  AI-11, AI-12 |  
 | Paper sketch (`assets/low-fi-paper-sketch-1.jpg`) |  6.1 |  No, drawn by Nelson Sandoval. Its description in the README was drafted with the AI |  AI-08 (text only) |  
 | Low-fi wireframes (20 screens) |  6.1 |  No, the team's own work. The generic kit from AI-01 was not used |  AI-01 (not used) |  
 | **Hi-fi wireframes v2 (20 screens)** |  7.1 |  **Yes**, iteration of the HD interfaces; placeholder replacement and re-export |  AI-06, AI-08 |  
-| **Hi-fi wireframes v3 (25 screens)** |  7.1 |  **Yes**, built in Figma with the AI from the plan in AI-09 |  AI-09, AI-10 |  
+| **Hi-fi wireframes v3 (25 screens)** |  7.1 |  **Yes**, built in Figma with the AI from the plan in AI-09 |  AI-09, AI-10, AI-12 |  
 | Interface evolution sheet v1 → v2 (image and PDF page) |  7.2 |  No, the team's own work |    |  
-| Interface evolution sheet v2 → v3 (Figma) |  7.2 |  **Yes** |  AI-10 |  
+| Interface evolution sheet v2 → v3 (Figma) |  7.2 |  **Yes** |  AI-10, AI-12 |  
 | Interface evolution text in the README |  7.2 |  Yes, English text drafted with the AI |  AI-04, AI-10 |  
 | `docs/screen-names.md` |  5.1 |  Version 2: the team's own work. Version 3 update drafted with the AI |  AI-10 |  
-| README and this log |  1 to 9 |  Yes |  AI-02 to AI-04, AI-07 to AI-11 |  
+| README and this log |  1 to 9 |  Yes |  AI-02 to AI-04, AI-07 to AI-12 |  
   
    
   
