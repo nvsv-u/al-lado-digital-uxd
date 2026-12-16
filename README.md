@@ -110,6 +110,7 @@ The Hito 2 version of this repository corrects the Hito 1 deliverables. We recei
 | **Teacher, for Hito 2.** Use the automation of internal and external confirmations as the base of the AI feature | Automated confirmations by WhatsApp to the older adult (`M1`) and the volunteer (`M2`); the coordinator only sees the exceptions (`D1`, `D2`). We read "external" as messages to the older adult and "internal" as messages to the volunteer and the coordinator (our assumption) | [1.2](#12-our-solution), [4.1](#41-scope-definition), [5.1](#51-navigation-structure) |
 | **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09, AI-10) | [8](#8-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
 | **Not feedback: a consequence of the changes above (R3).** The navigation flow must cover the whole scope | The navigation flow was redrawn for version 3: the first contact at the start of the main flow, the assistant lane, and `A8m` removed. Every solid arrow matches a link in the Figma prototype | [5.1](#51-navigation-structure) |
+| **Not feedback: a consequence of the changes above.** The Customer Journey Map must show the new touchpoints | The map now shows the printed card with a QR code (`E0`), sign-up without a password and the call from her club (`E1`–`E3`), and the WhatsApp reminders (`M1`). Emotions, goals and pains did not change | [4.2](#42-customer-journey-map) |
 
 ---
 
@@ -297,7 +298,7 @@ The map follows five stages:
 
 For each stage, the map covers the customer's activities, goals, touchpoints, emotions, pains and the solutions in *To the Digital Side*, as well as the business goal, KPIs, organisational activities, responsible parties and technology systems behind it.
 
-> The emotions and indicators are hypotheses based on proto-personas, to be validated with real users. The map image is the Hito 1 version; the table above already lists the version 3 interfaces.
+> The emotions and indicators are hypotheses based on proto-personas, to be validated with real users. The map was updated for version 3 with the new touchpoints: the printed card with a QR code (`E0`), sign-up without a password and the call from her club (`E1`–`E3`), and the WhatsApp reminders of the automated assistant (`M1`).
 
 ![Customer Journey Map](./assets/customer-journey-v3-en.png)
 
