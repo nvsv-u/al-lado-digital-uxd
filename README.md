@@ -8,6 +8,7 @@ User Experience Design for *To the Digital Side* (*Al Lado Digital* in Spanish)
   - [1.1. The Problem](#11-the-problem)
   - [1.2. Our Solution](#12-our-solution)
   - [1.3. How This Repository Is Organized (UX Elements)](#13-how-this-repository-is-organized-ux-elements)
+  - [1.4. Changes After Hito 1 Feedback](#14-changes-after-hito-1-feedback)
 - [2. Team & Roles](#2-team--roles)
 - [3. Strategy](#3-strategy)
   - [3.1. Value Proposition Canvas](#31-value-proposition-canvas)
@@ -69,9 +70,17 @@ The challenge is well-defined and verifiable: **match a specific need with someo
 - A log to verify and mark the **status of each errand**
 - Peace of mind through clear, recorded confirmations
 
+**Automated confirmations (AI feature)**
+
+- An automated assistant sends the confirmations and reminders by WhatsApp to the older adult (external) and to the volunteer (internal), and alerts the coordinator on the dashboard when a case needs a person
+- It understands free replies such as "ya, ahí voy" or "no voy a alcanzar", and passes anything unclear to a person
+- It never asks for passwords or health data, and it never closes a case or changes a time without the person's confirmation
+
 **Simple and accessible interface**
 
-- Large text, short steps and no long forms
+- One question and one main action per screen, in everyday words
+- Large text by default, short steps and no long forms
+- A first contact that does not depend on the app: a printed card at the club with a phone number and a QR code
 
 ---
 
@@ -82,12 +91,25 @@ Every UX research technique in this repository sits under one of the five layers
 | UX Element | Question it answers | Section | Techniques and deliverables |
 |---|---|---|---|
 | **Strategy** | Who is it for and why does it matter? | 3 | Value Proposition Canvas, UX Personas, Benchmarking |
-| **Scope** | What exactly will we build, and what will we leave out? | 4 | Scope definition (1 main + 2 secondary flows), Customer Journey Map |
+| **Scope** | What exactly will we build, and what will we leave out? | 4 | Scope definition (1 main flow, which now starts at the first contact, and 2 secondary flows), Customer Journey Map |
 | **Structure** | How do people move through it? | 5 | Navigation flow and navigation structure |
 | **Skeleton** | Where does each element go? | 6 | Low-fidelity wireframes |
-| **Surface** | How does it look and feel? | 7 | High-fidelity wireframes, interface evolution |
+| **Surface** | How does it look and feel? | 7 | High-fidelity wireframes (version 3), interface evolution (v1 → v2 → v3) |
 
 > **Language note:** this documentation is written in English. At our teaching assistant's request, the text **inside the interfaces** (wireframes) is in **Spanish**.
+
+### 1.4. Changes After Hito 1 Feedback
+
+The Hito 2 version of this repository corrects the Hito 1 deliverables. We received feedback from two sources: the **teaching assistants**, on the control deliveries before Hito 1, and the **teacher**, on the Hito 1 evaluation. The table lists that feedback, what we changed because of it, and where each change can be checked. The figures are the team's own count on the Figma screens and **have not been tested with users**.
+
+| Feedback (source) | What we changed | Where to see it |
+|---|---|---|
+| **Teaching assistants, control deliveries.** Canvas, UX Personas, Benchmark, Customer Journey Map and wireframes were all rated *Good* (15 of 15). The only request was to write the text inside the interfaces in Spanish | No further correction was requested. The interfaces are in Spanish, and the documentation stays in English | [1.3](#13-how-this-repository-is-organized-ux-elements) (language note) |
+| **Teacher, Hito 1, C1.** For an older adult with little digital experience, the app still shows too much information and too many clarifications | Version 3 of the interfaces: one question and one main action per screen, in everyday words. Words on the older adult's screens: 838 → 446. Home: 10 → 3 tappable elements. Asking for help: 6 → 3 decisions. `A8m` merged into `A8`; A– / A+ and the older adult's bottom bar removed | [7.1](#71-high-fidelity-wireframes), [7.2](#72-interface-evolution) |
+| **Teacher, Hito 1, C1.** The previous step is missing: how the person reaches the app and whether she knows how to ask for help | The main flow now starts earlier, at the first contact: a printed card at the club with a phone number and a QR code (`E0`), welcome (`E1`), name and phone without a password (`E2`) and a call from her club (`E3`) | [4.1](#41-scope-definition), [5.1](#51-navigation-structure), [7.1](#71-high-fidelity-wireframes) |
+| **Teacher, for Hito 2.** Use the automation of internal and external confirmations as the base of the AI feature | Automated confirmations by WhatsApp to the older adult (`M1`) and the volunteer (`M2`); the coordinator only sees the exceptions (`D1`, `D2`). We read "external" as messages to the older adult and "internal" as messages to the volunteer and the coordinator (our assumption) | [1.2](#12-our-solution), [4.1](#41-scope-definition), [5.1](#51-navigation-structure) |
+| **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09, AI-10) | [8](#8-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
+| **Not feedback: a consequence of the changes above (R3).** The navigation flow must cover the whole scope | The navigation flow was redrawn for version 3: the first contact at the start of the main flow, the assistant lane, and `A8m` removed. Every solid arrow matches a link in the Figma prototype | [5.1](#51-navigation-structure) |
 
 ---
 
@@ -211,26 +233,30 @@ For the complete analysis with annotated screenshots, see the [benchmark documen
 
 ### 4.1. Scope Definition
 
-The solution is limited to **one main flow and two secondary flows**. Together they cover the whole life of one errand, from the request to its confirmed result, once, for each of the three roles. Everything else is deliberately left out (see the table below), because a design with many options and no hierarchy would hide the one thing we want to prove: that an older adult can get help from a trusted person **without ever handing over her passwords**.
+The solution covers **one main flow and two secondary flows**, one per role. Together they cover the whole life of one errand, from hearing about the service to its confirmed result. Everything else is deliberately left out (see the table below), because a design with many options and no hierarchy would hide the one thing we want to prove: that an older adult can get help from a trusted person **without ever handing over her passwords**.
+
+In version 3 (Hito 2), following the Hito 1 feedback, the **main flow starts earlier**: it now includes the first contact, that is, how the older adult discovers the service and asks for help the first time (`E0` to `E3`). Screen `A8m` was merged into `A8`. The number of flows did not change.
 
 | Flow | Role | Screens | Why it is in scope |
 |---|---|---|---|
-| **Main flow: ask for help and accept a companion** | Older adult (Celia) | A1, A1m, A2, A3, A4, A5, A6, A6m, A7, A8, A8m (11) | It contains the moment our proposal is about: the older adult asks, trusts a verified person and opens the official site herself. It also contains the emotional low point of the journey (Decision) and the three trust screens |
+| **Main flow: discover the service, ask for help and accept a companion** | Older adult (Celia) | First contact: E0, E1, E2, E3. Asking for help: A1, A1m, A2, A3, A4, A5, A6, A6m, A7, A8 (14) | It contains the moment our proposal is about: the older adult asks, trusts a verified person and opens the official site herself. It starts at the first contact because an older adult with little digital experience must be able to begin without knowing the app: the printed card gives a phone number and a QR code, and the app only asks for a name and a phone number, with no password. It also contains the emotional low point of the journey (Decision) and the trust screens |
 | **Secondary 1: propose a meeting and close the errand** | Volunteer (Roberto) and older adult | B1, B2, B3, C1, C2, C3, C4 (7) | Without someone who answers the request and without a recorded result, the main flow never ends. This is where the uncertainty gap is closed |
-| **Secondary 2: follow up on cases** | Municipal coordinator (Andrés) | D1, D2 (2) | The coordinator needs to see who is waiting and who is attending. This is what replaces the informal WhatsApp coordination |
+| **Secondary 2: follow up on cases** | Municipal coordinator (Andrés) | D1, D2 (2) | The coordinator needs to see who is waiting and who is attending, and which cases the assistant could not solve. This is what replaces the informal WhatsApp coordination |
+
+**The automated confirmations are not a separate flow.** The WhatsApp messages `M1` (to Celia) and `M2` (to Roberto) confirm and remind the meetings inside these three flows, and the cases they cannot solve reach the coordinator (`D1`, `D2`). Following the Hito 1 feedback, they are the base of the product's AI feature.
 
 **What is left out, and why**
 
 | Left out | Reason |
 |---|---|
-| Sign-up and log-in | Shown in the navigation flow but not wireframed. The access method (club link, code or password) is still undecided, and we want to avoid adding another password for older adults to remember. It does not change the core value being tested |
+| Sign-up with a password, and log-in | In version 3 the older adult is identified by her name and phone number (E2), or her club calls her and registers her first request (E3). We do not add another password for older adults to remember |
+| Free chat with the AI | The assistant only confirms, reminds and passes the case to a person. An open chat would recreate the confusion of WhatsApp groups and would invite people to share sensitive data |
 | Volunteer profile and weekly availability ("My profile" tab) | In the prototype, matching is shown by filtering the requests that fit the person. The tab appears in the bar for consistency but opens nothing |
 | Verification of volunteers (identity, records, training) | The municipality does it outside the app. The screens only show the "Verified by the municipality" badge as a given. What exactly is verified is still to be defined |
 | Coordinator tabs "Requests" and "People and verification", and registering an older adult on her behalf | Out of the core path: D1 already lists every request and D2 gives the case history. Manual assignment by the coordinator was replaced by volunteers proposing meetings from their own network |
 | Statistics and KPIs | They need real usage data that does not exist yet |
-| Reminder and notification engine | Shown only as system events (dashed arrows in the flow), not as screens |
 | Notifying relatives | Removed on purpose: it is not in the Canvas, and Celia wants to depend less on her family |
-| Chat and video call | A one-tap call replaces the chat so we do not recreate the confusion of WhatsApp groups. A video call is not in-person help |
+| Chat between people and video call | A one-tap call replaces the chat so we do not recreate the confusion of WhatsApp groups. A video call is not in-person help |
 | Free search of errands | The prototype offers four errands only, so a search box would add nothing (also a weakness we saw in Espacio Mayor) |
 | Payments, ratings and favorites | Not needed to answer the problem |
 
@@ -238,10 +264,10 @@ The solution is limited to **one main flow and two secondary flows**. Together t
 
 | Pain identified in the Canvas | What the product does | Screens |
 |---|---|---|
-| Risk of giving passwords to a stranger | Reassurance on sensitive screens, official site named and announced, verified volunteers | A4, A6, A8, A8m, C1 |
-| Dependence on relatives | The older adult asks for help and accepts a companion by herself, in three short steps | A1 to A4, A6 |
-| Informal coordination that gets lost | Requests list for the network, meeting proposal with day, time and place, coordination dashboard | A5, B1 to B3, D1 |
-| Uncertainty about whether it was completed | Result in one tap, confirmation by the older adult, list of errands with status | C2 to C4, D2 |
+| Risk of giving passwords to a stranger | Reassurance on first contact and at the moment of typing, official site named and announced, verified volunteers, no password to join | E1, E2, A6, A8, C1 |
+| Dependence on relatives | The older adult starts by phone or at her club, asks for help and accepts a companion by herself, in three short steps | E0 to E3, A1 to A4, A6 |
+| Informal coordination that gets lost | Requests list for the network, meeting proposal with day, time and place, automated confirmations and reminders, coordination dashboard with the exceptions | A5, B1 to B3, M1, M2, D1 |
+| Uncertainty about whether it was completed | Result in one tap, confirmation by the older adult, list of errands with a status line, case history with what the assistant did | C2 to C4, D2 |
 
 ---
 
@@ -263,15 +289,15 @@ The map follows five stages:
 
 | Stage | Where it happens | Interfaces |
 |---|---|---|
-| Awareness | At the senior citizens' club and municipal talks (outside the app) | None: off-app touchpoint |
-| Consideration | She checks that the people are verified and that her passwords stay with her | `A1` (reassurance on Home), `A6` ("Verified by the municipality" badge) |
-| Decision | She states the errand and when she is available | `A1` to `A5`. Creating a profile appears in the journey but is not wireframed (see [4.1](#41-scope-definition)) |
-| Delivery & Use | She accepts the meeting, goes to the club and opens the official site herself | `A6`, `A6m`, `A7`, `A8`, `A8m`; on the volunteer side `B1` to `B3`, `C1`, `C2` |
+| Awareness | At the senior citizens' club and municipal talks | `E0` (printed card with a phone number and a QR code) |
+| Consideration | She checks that the people are verified and that her passwords stay with her | `E1` (welcome and reassurance), `A6` ("Verified by the municipality" badge) |
+| Decision | She gives her name and phone, states the errand and when she is available | `E2`, `E3`, then `A1` to `A5` |
+| Delivery & Use | She accepts the meeting, receives the confirmations, goes to the club and opens the official site herself | `A6`, `A6m`, `A7`, `M1`, `A8`; on the volunteer side `B1` to `B3`, `M2`, `C1`, `C2` |
 | Loyalty & Advocacy | She confirms the result, checks the status and asks again | `C3`, `C4` ("ask again" reopens `A3`); the coordinator follows the case in `D1` and `D2` |
 
 For each stage, the map covers the customer's activities, goals, touchpoints, emotions, pains and the solutions in *To the Digital Side*, as well as the business goal, KPIs, organisational activities, responsible parties and technology systems behind it.
 
-> The emotions and indicators are hypotheses based on proto-personas, to be validated with real users.
+> The emotions and indicators are hypotheses based on proto-personas, to be validated with real users. The map image is the Hito 1 version; the table above already lists the version 3 interfaces.
 
 ![Customer Journey Map](./assets/customer-journey-v3-en.png)
 
@@ -281,26 +307,28 @@ For each stage, the map covers the customer's activities, goals, touchpoints, em
 
 ### 5.1. Navigation Structure
 
-The product is a **mobile app** with three sets of screens, one per role. The older adult and the volunteer each get a bottom bar with **three tabs and a text label under every icon**, a pattern we adopted from Espacio Mayor. The municipal coordinator works from a **desktop view**, because Andrés uses an office computer (a persona assumption).
+The product is a **mobile app** with three sets of screens, one per role, plus **WhatsApp messages** sent by the automated assistant. The volunteer gets a bottom bar with **three tabs and a text label under every icon**, a pattern we adopted from Espacio Mayor. In version 3 the older adult has **no bottom bar**: her Home shows only two large actions and what she has pending, and every other screen has "Volver" or "Volver al inicio". The municipal coordinator works from a **desktop view**, because Andrés uses an office computer (a persona assumption).
 
 | Role | Persona | Platform | Main navigation |
 |---|---|---|---|
-| Older adult (requester) | Celia Márquez | Mobile | *Inicio* (Home) · *Mis ayudas* (My errands) · *Ayuda* (Help) |
+| Older adult (requester) | Celia Márquez | Mobile and WhatsApp | Home (`A1`): *Pedir ayuda* (Ask for help) · pending errand (opens *Mis ayudas*) · *Llamar a una persona* (Call a person) |
 | Volunteer / peer facilitator | Roberto Pérez | Mobile | *Solicitudes* (Requests) · *Mi agenda* (My schedule) · *Mi perfil* (My profile, out of scope) |
 | Municipal coordinator | Andrés Rivera | Desktop | *Hoy* (Today) · *Solicitudes* (Requests, out of scope) · *Personas y verificación* (People and verification, out of scope) |
 
 **Flows** (screen codes match the wireframes in sections 6 and 7, and the scope in [4.1](#41-scope-definition)):
 
-1. **Main flow. Older adult: ask for help and accept a companion.** `A1` Home → `A2` Choose the errand → `A3` Choose days and time → `A4` Review and send → `A5` Request sent → `A6` Accept the proposed meeting (or `A6m` ask for someone else) → `A7` Meeting confirmed → `A8` Day of the meeting → `A8m` Notice before leaving for the official site. `A1m` (talk to a person) opens from Home, and the same help option appears on the day-of-meeting screen.
+1. **Main flow. Older adult: discover the service, ask for help and accept a companion.** *First contact:* `E0` Printed card at the club (call, or scan the QR code) → `E1` Welcome → `E2` Name and phone → `E3` "We will call you" → `A1` Home; if she calls instead, her club creates the request with her. *Asking for help:* `A1` Home → `A2` Choose the errand → `A3` Morning or afternoon → `A4` Review and send → `A5` Request sent → `A6` Accept the proposed meeting (or `A6m` look for another day) → `A7` Meeting confirmed (asks whether she has ClaveÚnica) → `A8` Day of the meeting, which announces the official site before opening it. `A1m` (talk to a person) opens from Home, and the same help option appears on the day-of-meeting screen.
 2. **Secondary 1. Volunteer and older adult: propose a meeting and close the errand.** `B1` Requests from the network → `B2` Propose a meeting → `B3` My schedule → `C1` Meeting → `C2` How did it go? When the volunteer reports the result (resolved or needs follow-up), `C3` asks Celia to confirm it; either answer leads to `C4` My errands, where "ask again" reopens `A3`.
-3. **Secondary 2. Coordinator: follow up on cases.** `D1` Coordination dashboard ↔ `D2` Case detail. The dashboard lists the requests from every lane and their status; in the prototype it has no links to or from the mobile screens.
+3. **Secondary 2. Coordinator: follow up on cases.** `D1` Coordination dashboard ↔ `D2` Case detail. The dashboard lists the requests from every lane and their status, and highlights the cases the assistant passed to a person; in the prototype it has no links to or from the mobile screens.
 
-We drew the **navigation flow** first, to decide which wireframes to design, and then designed one wireframe for every box. Following the flow, each role has its own lane, time runs from top to bottom, and the lanes line up so that you can see what each person sees at the same moment (for example, when Celia sends a request, it appears in the volunteer's list).
+The **automated confirmations** (`M1` Messages to Celia: proposal, reminder the day before, her free replies; `M2` Messages to Roberto: accepted proposal, cancellation) are not a flow of their own. They are system events inside the flows above, not taps: when Celia replies that she cannot go, the assistant tells Roberto and creates an alert in `D1`, recorded in `D2`.
 
-- **Solid arrows** are things a person taps. **Dashed arrows** are system events or actions by someone else (a proposal arriving, the agenda updating). They are not taps; in Figma, some of them are "(Prototipo)" shortcuts.
-- Every solid arrow matches a link in the Figma prototype. Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn.
+The **navigation flow** came first: it decided which wireframes to design, with one wireframe for every box. The diagram below is the **version 3** flow. Each role has its own lane, and the automated assistant has a lane of its own for its WhatsApp messages; time runs from top to bottom, and the lanes line up so that you can see what each person sees at the same moment (for example, when Celia sends a request, it appears in the volunteer's list).
+
+- **Solid arrows** are things a person taps. **Dashed arrows** are system events, assistant messages or actions by someone else (a proposal arriving, the agenda updating, a reply passed to the coordinator). They are not taps; in Figma, some of them are "(Prototipo)" shortcuts.
+- Every solid arrow matches a link on the Figma page *Wireframes v3*. Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn. **Orange outlines** mark the five starting points of the Figma prototype; they are entry points for testing, not separate flows.
 - **Pink boxes** mark the *trust moments*: the screens that announce what an official site will ask for and make clear that the person types their own passwords.
-- **Yellow dashed boxes** are outside the wireframes (see the scope): sign-up and login, and the official site that opens outside the app.
+- **Teal boxes** are the WhatsApp messages of the automated assistant (`M1`, `M2`). **Green dashed boxes** are printed material (`E0`). **Yellow dashed boxes** are outside the wireframes (see the scope): the phone call to the club, the volunteer's and coordinator's sign-up, and the official site that opens outside the app.
 
 ![Navigation Flow](./assets/navigation-flow-en.png)
 
@@ -352,6 +380,8 @@ The low-fidelity wireframes fix **layout, hierarchy and content** before any vis
 
 In the low-fi screens, the club name and addresses are still bracketed placeholders (for example *[DIRECCIÓN]*). The high-fidelity screens replace them with fictional data.
 
+The low-fi wireframes are the Hito 1 skeleton. The version 3 changes (section [7.2](#72-interface-evolution)) were made directly on the high-fidelity screens, on a new Figma page, so that the version 2 screens stay available for comparison.
+
 All screens and the component sheet: [low-fi wireframes (PDF)](docs/wireframes-low-fi-es.pdf)
 Figma file: [Low-fi wireframes](https://www.figma.com/design/iuQ3Dh1TUHm5OsJF83BBEb/al-lado-digital__low-fi-wireframes)
 
@@ -361,25 +391,31 @@ Figma file: [Low-fi wireframes](https://www.figma.com/design/iuQ3Dh1TUHm5OsJF83B
 
 ### 7.1. High-Fidelity Wireframes
 
-The high-fidelity version applies visual design to the same 20 screens. The design decisions that carry the most weight:
+The current interfaces are **version 3** (Hito 2), on the Figma page *Wireframes v3*. They keep the visual system of version 2 (the same components, type and colors) and answer the Hito 1 feedback: **less information for an older adult with little digital experience, a way in before the app, and automated confirmations as the AI feature.** There are 25 screens: 4 entry screens, 12 for the older adult, 5 for the volunteer, 2 automated message screens and 2 for the coordinator.
 
-- **One accent color (orange), used only for the main action and the active item.** Everything else is neutral, so color always means the same thing (a problem we recorded in App Mayor).
-- **Large text and buttons, with a text-size control (A– / A+) on the home screen.**
-- **A reassurance about passwords on every sensitive screen:** "We will never ask for your passwords. You always type them yourself."
-- **Official sites are named and announced before leaving the app** (`A8`, `A8m`): the screen says which site opens, what it will ask for (national ID and ClaveÚnica) and that the volunteer only accompanies.
+The design decisions that carry the most weight:
+
+- **One question and one main action per screen, in everyday words.** Home went from 10 tappable elements to 3: *Pedir ayuda*, the pending errand and *Llamar a una persona*. Errands are named as people say them (*Hora al médico*, *Mi pensión*).
+- **A way in that does not need the app** (`E0` to `E3`): a printed card at the club with a phone number and a QR code, and a sign-up that only asks for a name and a phone number, with no password.
+- **The password reassurance appears where it matters**: on first contact (`E1`) and at the moment of typing (`A8`), instead of on every screen. `A7` asks in advance whether she has ClaveÚnica, so the club can help her get one before the meeting.
+- **Official sites are named and announced before leaving the app** (`A8`): one screen says which page opens and what it will ask for (national ID and ClaveÚnica). `A8m` was merged into it.
+- **Automated confirmations (AI)** (`M1`, `M2`): WhatsApp messages that confirm, remind and understand free replies. The coordinator only sees the exceptions (`D1`) and the case history records what the assistant did (`D2`).
+- **One accent color (orange), used only for the main action and the active item**, and large text by default (the A– / A+ buttons were removed).
 - **Verified volunteers** show a "Verified by the municipality" badge (`A6`).
-- **Familiar patterns**: bottom bar with icon and label, large cards, step indicator and a summary before sending, taken from the three tools in the benchmark.
 
-![High-fidelity wireframes: older adult](./assets/wireframes-hi-fi-older-adult.png)
+![High-fidelity wireframes v3: first contact and automated messages](./assets/wireframes-hi-fi-v3-entry-and-messages.png)
 
-![High-fidelity wireframes: volunteer](./assets/wireframes-hi-fi-volunteer.png)
+![High-fidelity wireframes v3: older adult](./assets/wireframes-hi-fi-v3-older-adult.png)
 
-![High-fidelity wireframes: coordinator](./assets/wireframes-hi-fi-coordination.png)
+![High-fidelity wireframes v3: volunteer and result](./assets/wireframes-hi-fi-v3-volunteer.png)
 
-All screens and the component sheet: [high-fi wireframes (PDF)](docs/wireframes-hi-fi-es.pdf)
-Figma file: [High-fi wireframes](https://www.figma.com/design/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd)
+![High-fidelity wireframes v3: coordinator](./assets/wireframes-hi-fi-v3-coordination.png)
 
-> The data on the screens (names, dates, places and web addresses) are fictional examples.
+All version 3 screens: [high-fi wireframes v3 (PDF)](docs/wireframes-hi-fi-v3-es.pdf)
+Version 2 screens (Hito 1): [high-fi wireframes v2 (PDF)](docs/wireframes-hi-fi-es.pdf)
+Figma file: [High-fi wireframes](https://www.figma.com/design/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd) (pages *Wireframes v3* and *Wireframes v2*)
+
+> The data on the screens (names, dates, places, phone numbers, web addresses and the QR code) are fictional examples.
 
 ---
 
@@ -389,12 +425,46 @@ Figma file: [High-fi wireframes](https://www.figma.com/design/nFXlK3JkbD5MW7fky4
 
 Each pain from the Value Proposition Canvas was first given a place in the Skeleton (layout and content) and then a look in the Surface.
 
-| Pain in the Canvas | Skeleton (low-fi) decision | Surface (hi-fi) decision |
-|---|---|---|
-| Fear of giving passwords to a stranger | A day-of-meeting guide that says the person types her own passwords | The reassurance on every sensitive screen, a named official site announced before leaving the app, and the "Verified by the municipality" badge |
-| Dependence on relatives | A request in three short steps with a summary before sending | Large type, A– / A+ control and a single orange action per screen |
-| Informal coordination that gets lost | Requests list for the network, a meeting proposal and a coordination dashboard | Proposals limited to the days and hours that suit the older adult, and a dashboard sorted by waiting time |
-| Not knowing whether it was completed | One-tap result and a confirmation by the older adult | Clear status and a "Resolved" mark in *My errands*, with "ask again" |
+| Pain in the Canvas | Skeleton (low-fi) decision | Surface (hi-fi v2) decision | Version 3 decision |
+|---|---|---|---|
+| Fear of giving passwords to a stranger | A day-of-meeting guide that says the person types her own passwords | The reassurance on every sensitive screen, a named official site announced before leaving the app, and the "Verified by the municipality" badge | The reassurance on first contact and at the moment of typing; sign-up without a password; ClaveÚnica asked before the meeting |
+| Dependence on relatives | A request in three short steps with a summary before sending | Large type, A– / A+ control and a single orange action per screen | A way in by phone or at the club; three decisions to ask for help, in everyday words |
+| Informal coordination that gets lost | Requests list for the network, a meeting proposal and a coordination dashboard | Proposals limited to the days and hours that suit the older adult, and a dashboard sorted by waiting time | Automated confirmations and reminders by WhatsApp; the coordinator only handles the exceptions |
+| Not knowing whether it was completed | One-tap result and a confirmation by the older adult | Clear status and a "Resolved" mark in *My errands*, with "ask again" | A status line (*Pedido → Confirmado → Listo*) and a case history that records what the assistant did |
+
+#### What changed between version 2 and version 3 of the interfaces
+
+Version 3 answers the Hito 1 feedback: (1) simplify the screens for an older adult with little digital experience, (2) design how she discovers the app and asks for help the first time, and (3) use the automated confirmations as the base of the AI feature. Each change was checked against the [Laws of UX](https://lawsofux.com/).
+
+| Screen | Change in version 3 | Reason (Hito 1 feedback) | Law of UX |
+|---|---|---|---|
+| A1 Home | **Reduce:** two actions (*Pedir ayuda* and *Llamar a una persona*) and only what is pending. The A– / A+ buttons, the four shortcuts, the password notice and the bottom bar were removed | Too much information for an older adult with little digital experience | Hick's Law; serial position effect; Zeigarnik effect |
+| A1m Talk to a person | **Reduce:** one *Llamar ahora* button; outside opening hours, "we call you back the next day". The two destinations (coordination and club) were merged | Two destinations and a schedule to compare | Hick's Law; Fitts's Law |
+| A2 Choose the errand | **Reduce:** everyday names with an icon (*Hora al médico*, *Mi pensión*, *Registro Social*, *Otra cosa*), without description or official-site label | Clarifications on every option | Cognitive load; mental model |
+| A3 When | **Reduce:** one question, "¿En la mañana o en la tarde?". Days and place are already set. The calendar and the *Anterior* button were removed | Calendar, several days, time and place on one screen | Tesler's Law; Hick's Law |
+| A4 Review | **Reduce:** a one-card summary, with large *Enviar pedido* and *Cambiar algo* buttons instead of three small "Cambiar" links | Small links and repeated notices | Fitts's Law; law of common region |
+| A5 Request sent | **Reduce:** one sentence about how she will be told (call or WhatsApp). The status chip and the three steps were removed | Clarifications that do not help at that moment | Occam's razor |
+| A6, A6m Proposal | **Modify:** "¿Puedes este día?" with person, day, time and place; *Sí, voy* / *No puedo*; declining in one sentence | Technical words and extra blocks | Law of common region; Jakob's Law |
+| A7 Meeting confirmed | **Modify:** only what to bring and the reminder the day before; **new** question "¿Tienes ClaveÚnica?". The tags that looked like buttons were removed | Confusing tags; ClaveÚnica was only discovered on the official site | Law of similarity; peak-end rule |
+| A8 Day of the meeting | **Reduce:** one screen with the password notice highlighted, the page that will open and what it will ask for. **`A8m` was merged into `A8`** | Two screens of instructions and a web address | Occam's razor; Von Restorff effect |
+| C3, C4 Result and My errands | **Modify:** statuses in plain words and a status line *Pedido → Confirmado → Listo*; no bottom bar | Technical statuses | Law of uniform connectedness |
+| E0 to E3 First contact | **New:** printed card with a phone number and a QR code, welcome, name and phone without a password, and who will call and when | How she reaches the app and asks for help the first time was missing | Jakob's Law; paradox of the active user |
+| M1, M2 Automated messages | **New:** confirmations and reminders by WhatsApp to Celia and Roberto; the AI understands free replies and passes exceptions to a person | Use the automated confirmations as the AI feature | Postel's Law; Doherty threshold |
+| D1, D2 Coordination | **Modify:** the day's summary from the assistant, an alert created by the assistant, and a case history with what it did | The coordinator only handles the exceptions | Tesler's Law; visibility of system status |
+
+The volunteer screens (B1 to C2) did not change.
+
+**Results by the team's own count:** the words on the older adult's screens went from 838 to 446 (13 screens to 12), Home went from 10 tappable elements to 3, and asking for help went from 6 decisions to 3 (errand, morning or afternoon, send).
+
+**Removed in version 3:** the A– / A+ buttons (text is large by default), the older adult's bottom bar, the calendar and multi-day selection, the small "Cambiar" links, screen `A8m`, and the official-site labels on each errand.
+
+**Not added on purpose:** a free chat with the AI (the assistant only confirms, reminds and passes the case to a person) and sign-up with a password. The assistant never asks for passwords or health data, and never changes a time without the person's confirmation.
+
+> These figures come from the team's own count on the version 2 and version 3 screens in Figma. **They have not been tested with users.** Still to validate with 3 to 5 older adults: whether the printed card and the QR code are understood, whether the assistant reads replies such as "ya po" correctly, and whether Celia can ask for help on her own.
+
+The same table as a one-page sheet (in Spanish):
+
+![Interface evolution v2 to v3](./assets/interface-evolution-v3-es.png)
 
 #### What changed between version 1 and version 2 of the interfaces
 
@@ -424,7 +494,7 @@ We compared our screens with what the benchmark showed, and recorded **what we t
 
 The same table as a one-page sheet (in Spanish):
 
-![Interface evolution](./assets/interface-evolution-es.png)
+![Interface evolution v1 to v2](./assets/interface-evolution-es.png)
 
 ---
 
@@ -454,10 +524,10 @@ This section provides direct access to the documents delivered for each project 
 
 ### 5. Structure Documents
 
-- **[Navigation Flow](docs/navigation-flow-en.pdf)**
+- **[Navigation Flow (version 3)](docs/navigation-flow-en.pdf)**
   How the older adult, the volunteer and the coordinator move through the screens, and which events connect their lanes
 - **[Screen Name Equivalences](docs/screen-names.md)**
-  English names used in the navigation flow and their Spanish frame names in Figma
+  English names used in the navigation flow and their Spanish frame names in Figma, for versions 2 and 3
 
 ### 6. Skeleton Documents
 
@@ -468,9 +538,13 @@ This section provides direct access to the documents delivered for each project 
 
 ### 7. Surface Documents
 
-- **[High-Fidelity Wireframes](docs/wireframes-hi-fi-es.pdf)**
-  The same 20 screens with visual design, the component sheet and the interface evolution. Text in Spanish.
-- **[Interface Evolution](assets/interface-evolution-es.png)**
+- **[High-Fidelity Wireframes v3](docs/wireframes-hi-fi-v3-es.pdf)**
+  The 25 version 3 screens (first contact, older adult, volunteer, automated messages and coordinator) and the interface evolution v2 → v3. Text in Spanish.
+- **[High-Fidelity Wireframes v2](docs/wireframes-hi-fi-es.pdf)**
+  The 20 Hito 1 screens with visual design, the component sheet and the interface evolution v1 → v2. Text in Spanish.
+- **[Interface Evolution v2 → v3](assets/interface-evolution-v3-es.png)**
+  One-page sheet: what we simplified and added after the Hito 1 feedback, with the Law of UX behind each change
+- **[Interface Evolution v1 → v2](assets/interface-evolution-es.png)**
   One-page sheet: what we took from the benchmark, what we changed and what we stopped asking for
 
 ### 8. AI Usage Log
