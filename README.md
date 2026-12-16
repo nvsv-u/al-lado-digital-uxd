@@ -452,6 +452,7 @@ Version 3 answers the Hito 1 feedback: (1) simplify the screens for an older adu
 | E0 to E3 First contact | **New:** printed card with a phone number and a QR code, welcome, name and phone without a password, and who will call and when | How she reaches the app and asks for help the first time was missing | Jakob's Law; paradox of the active user |
 | M1, M2 Automated messages | **New:** confirmations and reminders by WhatsApp to Celia and Roberto; the AI understands free replies and passes exceptions to a person | Use the automated confirmations as the AI feature | Postel's Law; Doherty threshold |
 | D1, D2 Coordination | **Modify:** the day's summary from the assistant, an alert created by the assistant, and a case history with what it did | The coordinator only handles the exceptions | Tesler's Law; visibility of system status |
+| A4, A5, E3, C4 Wording | **Modify:** *pedido* was replaced by *ayuda* on the older adult's screens: *¿Pedimos la ayuda?*, *Sí, pedir ayuda*, *Listo, ya pediste ayuda* and the status line *Enviado → Confirmado → Listo* | Not from the Hito 1 feedback but from the team's own review: *pedido* can be read as an order in a shopping app, and *ayuda* is the word of the Home button | Mental model; Jakob's Law |
 
 The volunteer screens (B1 to C2) did not change.
 
