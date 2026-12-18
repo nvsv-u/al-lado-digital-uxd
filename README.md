@@ -24,8 +24,15 @@ User Experience Design for *To the Digital Side* (*Al Lado Digital* in Spanish)
 - [7. Surface](#7-surface)
   - [7.1. High-Fidelity Wireframes](#71-high-fidelity-wireframes)
   - [7.2. Interface Evolution](#72-interface-evolution)
-- [8. AI Usage Log](#8-ai-usage-log)
-- [9. Annex](#9-annex)
+- [8. Human-AI Interaction Layer (Hito 2)](#8-human-ai-interaction-layer-hito-2)
+  - [8.1. AI Feature: Automated Confirmations Assistant](#81-ai-feature-automated-confirmations-assistant)
+  - [8.2. HAI Self-Audit](#82-hai-self-audit)
+  - [8.3. Error and Uncertainty Matrix](#83-error-and-uncertainty-matrix)
+  - [8.4. Autonomy Contract](#84-autonomy-contract)
+  - [8.5. Heuristic and Accessibility Evaluation](#85-heuristic-and-accessibility-evaluation)
+  - [8.6. Evaluation Plan for the AI Behaviour (Wizard of Oz)](#86-evaluation-plan-for-the-ai-behaviour-wizard-of-oz)
+- [9. AI Usage Log](#9-ai-usage-log)
+- [10. Annex](#10-annex)
 
 ---
 
@@ -94,7 +101,8 @@ Every UX research technique in this repository sits under one of the five layers
 | **Scope** | What exactly will we build, and what will we leave out? | 4 | Scope definition (1 main flow, which now starts at the first contact, and 2 secondary flows), Customer Journey Map |
 | **Structure** | How do people move through it? | 5 | Navigation flow and navigation structure |
 | **Skeleton** | Where does each element go? | 6 | Low-fidelity wireframes |
-| **Surface** | How does it look and feel? | 7 | High-fidelity wireframes (version 3), interface evolution (v1 → v2 → v3) |
+| **Surface** | How does it look and feel? | 7 | High-fidelity wireframes (version 4), interface evolution (v1 → v2 → v3 → v4) |
+| **Human-AI layer** (Hito 2) | How does the AI behave, how can it fail, who is in control, and how do we evaluate it? | 8 | AI feature, HAI self-audit (18 guidelines), error and uncertainty matrix, autonomy contract, heuristic and accessibility evaluation, Wizard of Oz evaluation plan |
 
 > **Language note:** this documentation is written in English. At our teaching assistant's request, the text **inside the interfaces** (wireframes) is in **Spanish**.
 
@@ -107,9 +115,11 @@ The Hito 2 version of this repository corrects the Hito 1 deliverables. We recei
 | **Teaching assistants, control deliveries.** Canvas, UX Personas, Benchmark, Customer Journey Map and wireframes were all rated *Good* (15 of 15). The only request was to write the text inside the interfaces in Spanish | No further correction was requested. The interfaces are in Spanish, and the documentation stays in English | [1.3](#13-how-this-repository-is-organized-ux-elements) (language note) |
 | **Teacher, Hito 1, C1.** For an older adult with little digital experience, the app still shows too much information and too many clarifications | Version 3 of the interfaces: one question and one main action per screen, in everyday words. Words on the older adult's screens: 838 → 446. Home: 10 → 3 tappable elements. Asking for help: 6 → 3 decisions. `A8m` merged into `A8`; A– / A+ and the older adult's bottom bar removed | [7.1](#71-high-fidelity-wireframes), [7.2](#72-interface-evolution) |
 | **Teacher, Hito 1, C1.** The previous step is missing: how the person reaches the app and whether she knows how to ask for help | The main flow now starts earlier, at the first contact: a printed card at the club with a phone number and a QR code (`E0`), welcome (`E1`), name and phone without a password (`E2`) and a call from her club (`E3`) | [4.1](#41-scope-definition), [5.1](#51-navigation-structure), [7.1](#71-high-fidelity-wireframes) |
+| **Teacher, Hito 1, F1.** Good level of English, but at times the presentation was read directly and showed less preparation; improve the timing | For the Hito 2 presentation, each speaker works from short cue phrases instead of reading a full script, and the team runs two timed rehearsals of the 12 minutes (10 of presentation and 2 of pitch) | Hito 2 presentation |
 | **Teacher, for Hito 2.** Use the automation of internal and external confirmations as the base of the AI feature | Automated confirmations by WhatsApp to the older adult (`M1`) and the volunteer (`M2`); the coordinator only sees the exceptions (`D1`, `D2`). We read "external" as messages to the older adult and "internal" as messages to the volunteer and the coordinator (our assumption) | [1.2](#12-our-solution), [4.1](#41-scope-definition), [5.1](#51-navigation-structure) |
-| **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09, AI-10) | [8](#8-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
+| **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09 to AI-14) | [8](#9-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
 | **Not feedback: a consequence of the changes above (R3).** The navigation flow must cover the whole scope | The navigation flow was redrawn for version 3: the first contact at the start of the main flow, the assistant lane, and `A8m` removed. Every solid arrow matches a link in the Figma prototype | [5.1](#51-navigation-structure) |
+| **Hito 2 requirement.** Audit the AI feature and evaluate the whole product | The HAI self-audit, the error matrix, the autonomy contract and the heuristic and accessibility evaluation produced 17 design changes, applied in **version 4** of the interfaces. The re-audit moved the AI feature from 4 to 13 guidelines met, with 3 partials declared | [7.2](#72-interface-evolution), [8](#8-human-ai-interaction-layer-hito-2) |
 | **Not feedback: a consequence of the changes above.** The Customer Journey Map must show the new touchpoints | The map now shows the printed card with a QR code (`E0`), sign-up without a password and the call from her club (`E1`–`E3`), and the WhatsApp reminders (`M1`). Emotions, goals and pains did not change | [4.2](#42-customer-journey-map) |
 
 ---
@@ -172,7 +182,7 @@ The Hito 2 version of this repository corrects the Hito 1 deliverables. We recei
 
 ![UX Persona 3](./assets/ux-personas-3.png)
 
-A fourth proto-persona (Sofía Morales, 24, student volunteer) was developed in an earlier version. She has the same role as Roberto, so she uses the same volunteer screens. To keep the persona set to the three that drive the design decisions, she is shown in the [Annex](#9-annex) as a secondary persona.
+A fourth proto-persona (Sofía Morales, 24, student volunteer) was developed in an earlier version. She has the same role as Roberto, so she uses the same volunteer screens. To keep the persona set to the three that drive the design decisions, she is shown in the [Annex](#10-annex) as a secondary persona.
 
 ---
 
@@ -327,7 +337,7 @@ The **automated confirmations** (`M1` Messages to Celia: proposal, reminder the 
 The **navigation flow** came first: it decided which wireframes to design, with one wireframe for every box. The diagram below is the **version 3** flow. Each role has its own lane, and the automated assistant has a lane of its own for its WhatsApp messages; time runs from top to bottom, and the lanes line up so that you can see what each person sees at the same moment (for example, when Celia sends a request, it appears in the volunteer's list).
 
 - **Solid arrows** are things a person taps. **Dashed arrows** are system events, assistant messages or actions by someone else (a proposal arriving, the agenda updating, a reply passed to the coordinator). They are not taps; in Figma, some of them are "(Prototipo)" shortcuts.
-- Every solid arrow matches a link on the Figma page *Wireframes v3*. Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn. **Orange outlines** mark the five starting points of the Figma prototype; they are entry points for testing, not separate flows.
+- Every solid arrow matches a link on the Figma page *pantallas v3* (and on *pantallas v4*, which keeps the same links). Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn. **Orange outlines** mark the five starting points of the Figma prototype; they are entry points for testing, not separate flows.
 - **Pink boxes** mark the *trust moments*: the screens that announce what an official site will ask for and make clear that the person types their own passwords.
 - **Teal boxes** are the WhatsApp messages of the automated assistant (`M1`, `M2`). **Green dashed boxes** are printed material (`E0`). **Yellow dashed boxes** are outside the wireframes (see the scope): the phone call to the club, the volunteer's and coordinator's sign-up, and the official site that opens outside the app.
 
@@ -335,7 +345,9 @@ The **navigation flow** came first: it decided which wireframes to design, with 
 
 For the diagram as a document, see the [navigation flow (PDF)](docs/navigation-flow-en.pdf).
 
-The volunteer lane in the diagram is labelled "Roberto, Sofía": both volunteer personas (Sofía is the secondary proto-persona in the [Annex](#9-annex)) use the same volunteer screens.
+> **Version 4** adds no new path between app screens, so the diagram stays valid. It adds five states of the assistant's messages (`M1b` to `M1f`) and the coordinator's correction sheet (`D2m`, opened from `D2`). They are listed in the [screen name equivalences](docs/screen-names.md) and linked in the Figma prototype flow *Demo asistente*.
+
+The volunteer lane in the diagram is labelled "Roberto, Sofía": both volunteer personas (Sofía is the secondary proto-persona in the [Annex](#10-annex)) use the same volunteer screens.
 
 The diagram names each screen in English, while the wireframes are in Spanish. The [screen name equivalences](docs/screen-names.md) match every English name with its Spanish frame in Figma, using the shared screen code.
 
@@ -392,29 +404,41 @@ Figma file: [Low-fi wireframes](https://www.figma.com/design/iuQ3Dh1TUHm5OsJF83B
 
 ### 7.1. High-Fidelity Wireframes
 
-The current interfaces are **version 3** (Hito 2), on the Figma page *Wireframes v3*. They keep the visual system of version 2 (the same components, type and colors) and answer the Hito 1 feedback: **less information for an older adult with little digital experience, a way in before the app, and automated confirmations as the AI feature.** There are 25 screens: 4 entry screens, 12 for the older adult, 5 for the volunteer, 2 automated message screens and 2 for the coordinator.
+The current interfaces are **version 4** (Hito 2), on the Figma page *pantallas v4*. Version 4 is version 3 plus the changes that came out of the Human-AI layer: the [HAI self-audit](#82-hai-self-audit), the [error matrix](#83-error-and-uncertainty-matrix), the [autonomy contract](#84-autonomy-contract) and the [heuristic and accessibility evaluation](#85-heuristic-and-accessibility-evaluation). It keeps the visual system of versions 2 and 3 (the same components, type and colors). There are 31 screens: 4 entry screens, 12 for the older adult, 5 for the volunteer, 7 automated message screens and 3 for the coordinator.
 
 The design decisions that carry the most weight:
 
 - **One question and one main action per screen, in everyday words.** Home went from 10 tappable elements to 3: *Pedir ayuda*, the pending errand and *Llamar a una persona*. Errands are named as people say them (*Hora al médico*, *Mi pensión*).
-- **A way in that does not need the app** (`E0` to `E3`): a printed card at the club with a phone number and a QR code, and a sign-up that only asks for a name and a phone number, with no password.
+- **A way in that does not need the app** (`E0` to `E3`): a printed card at the club with a phone number and a QR code, and a sign-up that only asks for a name and a phone number, with no password. In version 4, `E2` says that the reminders arrive by WhatsApp and offers *Prefiero que me llamen*.
 - **The password reassurance appears where it matters**: on first contact (`E1`) and at the moment of typing (`A8`), instead of on every screen. `A7` asks in advance whether she has ClaveÚnica, so the club can help her get one before the meeting.
-- **Official sites are named and announced before leaving the app** (`A8`): one screen says which page opens and what it will ask for (national ID and ClaveÚnica). `A8m` was merged into it.
-- **Automated confirmations (AI)** (`M1`, `M2`): WhatsApp messages that confirm, remind and understand free replies. The coordinator only sees the exceptions (`D1`) and the case history records what the assistant did (`D2`).
-- **One accent color (orange), used only for the main action and the active item**, and large text by default (the A– / A+ buttons were removed).
+- **Official sites are named and announced before leaving the app** (`A8`): one screen says which page opens and what it will ask for (national ID and ClaveÚnica).
+- **Automated confirmations (AI)** (`M1` to `M1f`, `M2`): WhatsApp messages that confirm, remind and understand free replies. In version 4 the assistant **repeats what it understood** and offers a way to correct it, asks a closed question when it is unsure (`M1b`), protects sensitive data (`M1c`), hands voice notes to a person (`M1d`), sends a second reminder (`M1e`) and announces new capabilities (`M1f`).
+- **The coordinator only handles the exceptions** (`D1`, `D2`, `D2m`): a row for people who did not reply, a button to correct what the assistant understood, a switch to pause the automated messages for one person, and a case history that records what the assistant and the coordinator did.
+- **One accent color (orange), used only for the main action and the active item**, and large text by default.
 - **Verified volunteers** show a "Verified by the municipality" badge (`A6`).
 
-![High-fidelity wireframes v3: first contact and automated messages](./assets/wireframes-hi-fi-v3-entry-and-messages.png)
+![High-fidelity wireframes v4: first contact](./assets/wireframes-hi-fi-v4-entry.png)
 
-![High-fidelity wireframes v3: older adult](./assets/wireframes-hi-fi-v3-older-adult.png)
+![High-fidelity wireframes v4: older adult](./assets/wireframes-hi-fi-v4-older-adult.png)
 
-![High-fidelity wireframes v3: volunteer and result](./assets/wireframes-hi-fi-v3-volunteer.png)
+![High-fidelity wireframes v4: automated messages of the assistant](./assets/wireframes-hi-fi-v4-assistant-messages.png)
 
-![High-fidelity wireframes v3: coordinator](./assets/wireframes-hi-fi-v3-coordination.png)
+![High-fidelity wireframes v4: volunteer and result](./assets/wireframes-hi-fi-v4-volunteer.png)
 
-All version 3 screens: [high-fi wireframes v3 (PDF)](docs/wireframes-hi-fi-v3-es.pdf)
+![High-fidelity wireframes v4: coordinator](./assets/wireframes-hi-fi-v4-coordination.png)
+
+**Navigable prototype (version 4):**
+
+- [Older adult (Celia)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-675&page-id=154%3A673&starting-point-node-id=154%3A675)
+- [First contact](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1191&page-id=154%3A673&starting-point-node-id=154%3A1191)
+- [Volunteer (Roberto)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-826&page-id=154%3A673&starting-point-node-id=154%3A826)
+- [Coordinator (Andrés)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-971&page-id=154%3A673&starting-point-node-id=154%3A971)
+- [Demo of the assistant (Wizard of Oz)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1233&page-id=154%3A673&starting-point-node-id=154%3A1233): `M1` → `M1b` → `M1c` → `M1d` → `M1e` → `M1f` → `D1` → `D2` → `D2m`
+
+All version 4 screens: [high-fi wireframes v4 (PDF)](docs/wireframes-hi-fi-v4-es.pdf)
+Version 3 screens: [high-fi wireframes v3 (PDF)](docs/wireframes-hi-fi-v3-es.pdf)
 Version 2 screens (Hito 1): [high-fi wireframes v2 (PDF)](docs/wireframes-hi-fi-es.pdf)
-Figma file: [High-fi wireframes](https://www.figma.com/design/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd) (pages *Wireframes v3* and *Wireframes v2*)
+Figma file: [High-fi wireframes](https://www.figma.com/design/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd) (pages *pantallas v4*, *pantallas v3* and *pantallas v2*)
 
 > The data on the screens (names, dates, places, phone numbers, web addresses and the QR code) are fictional examples.
 
@@ -432,6 +456,27 @@ Each pain from the Value Proposition Canvas was first given a place in the Skele
 | Dependence on relatives | A request in three short steps with a summary before sending | Large type, A– / A+ control and a single orange action per screen | A way in by phone or at the club; three decisions to ask for help, in everyday words |
 | Informal coordination that gets lost | Requests list for the network, a meeting proposal and a coordination dashboard | Proposals limited to the days and hours that suit the older adult, and a dashboard sorted by waiting time | Automated confirmations and reminders by WhatsApp; the coordinator only handles the exceptions |
 | Not knowing whether it was completed | One-tap result and a confirmation by the older adult | Clear status and a "Resolved" mark in *My errands*, with "ask again" | A status line (*Enviado → Confirmado → Listo*) and a case history that records what the assistant did |
+
+#### What changed between version 3 and version 4 of the interfaces
+
+Version 4 applies the changes that came out of the Human-AI layer (section 8). Each change has a source: an HAI guideline (G), an error of the matrix (E) or a finding of the heuristic and accessibility evaluation (H, A). The full list, with the exact Spanish copy, is in [v4-changes.md](docs/v4-changes.md).
+
+| Screen | Change in version 4 | Source |
+|---|---|---|
+| `A5`, `A7`, `E2` | Say that the messages arrive by WhatsApp and are automatic. `A7` no longer says "te llamaremos" (it contradicted `M1`). `E2` adds *Prefiero que me llamen* | G1, G17, H-01, H-02 |
+| `M1` | The assistant repeats what it understood and offers a way to correct it ("Entendí que sí vas. Si no es así, responde NO"). A person is reached in any words ("solo dímelo") | G2, G7, G9, G11, E-01, E-02, H-03, H-04 |
+| `M1b` (new) | Unclear reply: one closed question ("Responder SÍ o NO, por favor"), then a person | G10, E-01 |
+| `M1c` (new) | Sensitive data: asks her to delete it and says it was not stored | G16, E-03 |
+| `M1d` (new) | Voice note: says it cannot listen and that a person will call | G6, E-04 |
+| `M1e` (new) | Second reminder at 18:00; at 09:00 on the day, the case goes to the coordinator | G8, E-05 |
+| `M1f` (new) | Announces a new capability, also shown in `D1` | G18 |
+| `M2` | Shows what Celia wrote, not only what the assistant understood | G11, E-02 |
+| `D1` | A "Sin respuesta" row for people who did not reply | G8, E-05, H-05 |
+| `D2`, `D2m` (new) | *Corregir lo que entendió* opens `D2m`, where the coordinator chooses what Celia meant and can mark the reading as wrong. A switch pauses the automated messages for one person. The history records the coordinator's check | G9, G11, G15, G17 |
+| `C3` | Says what happens after "No, todavía no" | H-07 |
+| `C4` | The current step of the status line is also marked with a dot, not only in orange | A-08 |
+
+**Result of the re-audit:** the AI feature went from 4 to **13 guidelines met**, from 6 to 3 partials (G6, G15, G17, declared in the [self-audit](docs/hai-self-audit.md)) and from 6 to **0 not met**. The closed question says "por favor" because the team found the first wording too direct when trying the demo.
 
 #### What changed between version 2 and version 3 of the interfaces
 
@@ -500,13 +545,84 @@ The same table as a one-page sheet (in Spanish):
 
 ---
 
-## 8. AI Usage Log
+## 8. Human-AI Interaction Layer (Hito 2)
+
+In Hito 2 the AI stops being a tool and becomes something we design. This section presents one AI feature, justified from the personas and the Customer Journey Map, and puts it through the module's standard: the 18 guidelines, error design, autonomy and evaluation. Each subsection summarizes a document in [docs/](docs/).
+
+### 8.1. AI Feature: Automated Confirmations Assistant
+
+An assistant sends **WhatsApp messages** about each meeting to the older adult (`M1`) and to the volunteer (`M2`). It understands free replies such as "ya, ahí voy" or "no voy a alcanzar", acts only as the [autonomy contract](#84-autonomy-contract) allows, asks one closed question when it is unsure, and passes to the municipal coordinator anything it cannot handle (`D1`, `D2`). It is not a chat, and it never asks for passwords or health data.
+
+**Why it is needed.** It improves the *Delivery & Use* stage of Celia's journey, between accepting a meeting and the meeting itself, where today coordination is informal and gets lost. Celia replies in her own words in an app she already uses. Roberto knows whether she is coming before he leaves home. Andrés only handles the exceptions.
+
+**Why AI, and not a fixed rule or a person.** A reminder with fixed answers ("responde 1 o 2") does not understand "ya po, ahí estaré" or "mi hija me lleva otro día". A person calling everyone does not scale (12 reminders on our example day). The hard part of the task is understanding a free reply, and that is what the AI does; the decision that follows stays simple and limited.
+
+Full specification (messages, intents with example replies, what happens when the assistant is unsure, the no-reply rule and the screens affected): [ai-feature.md](docs/ai-feature.md).
+
+> The assistant is **simulated (Wizard of Oz)** in the prototype and in the presentation. No language model runs in this project.
+
+### 8.2. HAI Self-Audit
+
+We audited the assistant and the 7 screens where it acts or is announced (`E2`, `A5`, `A7`, `M1`, `M2`, `D1`, `D2`) with the 18 Guidelines for Human-AI Interaction (Amershi et al., 2019), following the course's 6-step procedure. Every judgment cites the screen and the element it is based on, and every partial says what is met and what is not.
+
+| Judgment | Version 3 | Version 4 (re-audit) |
+|---|---|---|
+| Meets | 4 | **13** |
+| Partial | 6 | **3** (G6, G15, G17, declared) |
+| Does not meet | 6 | **0** |
+| Not applicable | 2 (G13, G14: no personalization, a written design decision) | 2 |
+
+The findings were prioritized by the error they enable, not by guideline, and each one led to a version 4 change ([7.2](#72-interface-evolution)). Full audit: [hai-self-audit.md](docs/hai-self-audit.md).
+
+### 8.3. Error and Uncertainty Matrix
+
+| ID | Error type | Example | Cost to the user | Designed response | Screen |
+|---|---|---|---|---|---|
+| E-01 | False positive | "ya po… no sé si alcanzo" read as "sí, voy" | High: lost meeting and trip | Echo of what it understood + closed question + correction by the coordinator | `M1`, `M1b`, `D2m` |
+| E-02 | False negative | "mi hija me lleva otro día" not seen as a cancellation | High | A reply that is not a clear yes never confirms; echo; correction | `M1b`, `D2m` |
+| E-03 | Sensitive data | Celia sends her RUT or a password | Very high: exposed data | Not stored; asks her to delete it; alert without the data | `M1c`, `D2` |
+| E-04 | Out of scope | A voice note or another topic | Medium | Says what it cannot do; a person calls | `M1d`, `D1` |
+| E-05 | No reply | Celia does not answer | Medium | Second reminder at 18:00; alert at 09:00; silence never cancels | `M1e`, `D1` |
+
+Full matrix, with the cost scale and the errors we considered and left out: [error-matrix.md](docs/error-matrix.md).
+
+### 8.4. Autonomy Contract
+
+| Level | Actions of the assistant |
+|---|---|
+| **Does it alone** | Send the proposal and the reminders; ask a closed question; pass a case to the coordinator |
+| **Does it and notifies** | Record a clear "yes" (and say what it understood); tell the volunteer that the older adult cannot go; answer sensitive data and alert without it |
+| **Asks permission** | Propose another day (the volunteer proposes, the older adult accepts) |
+| **Never does it** | Change the time or place; cancel because of silence; close a case; ask for or store passwords, ID numbers or health data; start a free chat; keep writing to someone who chose calls or was paused |
+
+Each action is justified by the cost of the error and how easy it is to reverse: [autonomy-contract.md](docs/autonomy-contract.md).
+
+### 8.5. Heuristic and Accessibility Evaluation
+
+We evaluated the **whole product** (25 version 3 screens) with Nielsen's 10 heuristics, with severities from 0 to 4, and with the WCAG 2.2 AA criteria that static screens can show. There was no cross-evaluation by another group.
+
+- **10 heuristic findings:** 2 major (`A7` contradicted the WhatsApp reminder; no way to correct a misreading in `M1`), 5 minor and 3 cosmetic. 6 were fixed in version 4 and 4 were kept on purpose, with the reason written.
+- **Accessibility:** every text color passes contrast (the lightest, `#555550`, reaches 6.69:1 on the gray cards), component borders pass 3:1, and icons always have a text label. Two findings were fixed: the current step in `C4` was marked only by color, and voice notes had no answer.
+
+Full evaluation: [heuristic-and-accessibility-evaluation.md](docs/heuristic-and-accessibility-evaluation.md).
+
+### 8.6. Evaluation Plan for the AI Behaviour (Wizard of Oz)
+
+The plan tests the assistant with **5 older adults, 1 volunteer and 1 coordinator** from a senior citizens' club, before building it. A team member plays the assistant from a test WhatsApp account and answers only with a written response table (the version 4 messages). Five tasks cover a confirmation, a reminder, an unclear reply, a cancellation and a request for a person; in two sessions the "assistant" misreads on purpose, to measure whether participants notice and correct it. Measures: correct interpretation rate, corrections, handovers to a person, time to reply, perceived trust (1–5) and acceptance of the "tú" register. It includes informed consent, fictitious data only and a debriefing.
+
+In the presentation, the same simulation runs on the Figma flow *Demo asistente*, and we say openly that the assistant is simulated.
+
+Full plan: [wizard-of-oz-plan.md](docs/wizard-of-oz-plan.md).
+
+---
+
+## 9. AI Usage Log
 
 The team declares every use of AI assistance and the decisions we made about what it produced. The log is kept by the Designer and covers each member's contributions. It is in [docs/ai-usage-log.md](docs/ai-usage-log.md).
 
 ---
 
-## 9. Annex
+## 10. Annex
 
 This section provides direct access to the documents delivered for each project phase.
 
@@ -540,6 +656,10 @@ This section provides direct access to the documents delivered for each project 
 
 ### 7. Surface Documents
 
+- **[High-Fidelity Wireframes v4](docs/wireframes-hi-fi-v4-es.pdf)**
+  The 31 version 4 screens (first contact, older adult, automated messages, volunteer and coordinator). Text in Spanish.
+- **[Version 4 Changes](docs/v4-changes.md)**
+  Every change from version 3 to version 4, with its source and the exact Spanish copy
 - **[High-Fidelity Wireframes v3](docs/wireframes-hi-fi-v3-es.pdf)**
   The 25 version 3 screens (first contact, older adult, volunteer, automated messages and coordinator) and the interface evolution v2 → v3. Text in Spanish.
 - **[High-Fidelity Wireframes v2](docs/wireframes-hi-fi-es.pdf)**
@@ -549,7 +669,22 @@ This section provides direct access to the documents delivered for each project 
 - **[Interface Evolution v1 → v2](assets/interface-evolution-es.png)**
   One-page sheet: what we took from the benchmark, what we changed and what we stopped asking for
 
-### 8. AI Usage Log
+### 8. Human-AI Interaction Documents
+
+- **[AI Feature](docs/ai-feature.md)**
+  Behaviour of the automated confirmations assistant, justified from the personas and the Customer Journey Map
+- **[HAI Self-Audit](docs/hai-self-audit.md)**
+  The 18 guidelines judged with evidence, the prioritization and the re-audit on version 4
+- **[Error and Uncertainty Matrix](docs/error-matrix.md)**
+  Five errors of the assistant, their cost and the designed response with its screen
+- **[Autonomy Contract](docs/autonomy-contract.md)**
+  Who decides each action of the assistant, by cost of the error and reversibility
+- **[Heuristic and Accessibility Evaluation](docs/heuristic-and-accessibility-evaluation.md)**
+  Nielsen's heuristics and WCAG 2.2 AA on the whole product
+- **[Evaluation Plan (Wizard of Oz)](docs/wizard-of-oz-plan.md)**
+  How the assistant would be tested with older adults, a volunteer and a coordinator
+
+### 9. AI Usage Log
 
 - **[AI Usage Log](docs/ai-usage-log.md)**
   Declaration of AI assistance and the decisions the team made about it

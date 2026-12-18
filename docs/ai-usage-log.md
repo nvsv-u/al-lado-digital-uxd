@@ -3,7 +3,7 @@
    
  **Maintained by:** Nelson Sandoval (UX/UI Designer), who consolidates the declarations of every member  
    
- **Last updated:** 2026-12-16  
+ **Last updated:** 2026-12-18  
 ***How to read this log.*** *Each entry says which AI tool was used, by whom, for what, what it produced and, most importantly,* ***what the team decided to do with the output and why***. *AI output is treated as a draft: nothing in this repository is accepted just because a tool generated it. The decisions can be traced to documents in this repository (benchmark, interface evolution sheet, navigation flow).*  
   
 ---  
@@ -12,12 +12,12 @@
 |  |  |  |  |  
 | - | - | - | - |  
 | **Member** |  **Role** |  **AI tools used** |  **Artifacts where AI assisted** |  
-| Vicente Contreras |  Project Manager |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account) |  
+| Vicente Contreras |  Project Manager |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account); AI-13 and AI-14 |  
 | Nelson Sandoval |  UX/UI Designer |  Claude (Anthropic) and Gemini (Google) |  AI-01 (Gemini, generic wireframe kit, not used as screens) and the team-level entries AI-02 to AI-10 (shared project account); AI-11 and AI-12 (Claude Code) |  
 | Arturo Rivas |  UX Researcher / Analyst |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account) |  
   
    
-The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11 and AI-12 were run by Nelson Sandoval with Claude Code.  
+The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11 and AI-12 were run by Nelson Sandoval with Claude Code. AI-13 and AI-14 were run by Vicente Contreras with Claude, with access to the team's Figma file and to the local copy of this repository; the decisions in them were taken by Vicente and the team.  
   
 ---  
 **2. Entries**  
@@ -224,6 +224,31 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
 | **Decisions** | (1) Nelson rejected *pedido* because it suggests a purchase. (2) Nelson accepted the AI's proposal to use *ayuda*, the word of the Home button, instead of *solicitud*, which sounds like paperwork for an older adult. (3) The volunteer and coordinator screens keep *solicitud*. (4) Nelson asked to record the change on the evolution sheet, not only in this log, so the sheet shows every change of version 3. (5) The AI proposed *mental model* and *Jakob's Law* as the laws behind the change, and Nelson accepted them |  
 | **Verification** | The four changed screens were checked visually in Figma (no clipped or overflowing text). A version was saved in Figma before editing. The evolution sheet was checked visually after adding the row (14 rows, no clipped text). **Not tested with users** |  
   
+**AI-13 · Hito 2 plan and the Human-AI documents**  
+  
+| **Field** | **Detail** |  
+| - | - |  
+| **Date** | 2026-12-17 and 2026-12-18 |  
+| **Tool** | Claude (Anthropic), from the team's project |  
+| **Used by** | Vicente Contreras |  
+| **What was asked** | (1) To plan Hito 2 against the course rubric and the instructions for the HAI self-audit. (2) To draft, phase by phase, the Human-AI documents from this repository and the version 3 screens: `ai-feature.md`, `hai-self-audit.md`, `error-matrix.md`, `autonomy-contract.md`, `heuristic-and-accessibility-evaluation.md` and `wizard-of-oz-plan.md`. (3) To integrate them into the README (sections 1.3, 1.4, 7 and 8) |  
+| **What the AI produced** | A phased plan with a gap diagnosis; drafts of the six documents, including a pre-assessment of the 18 guidelines with evidence from each screen, five candidate errors, a 13-action autonomy contract, ten heuristic findings and the evaluation plan; and the README sections |  
+| **Decisions** | (1) **No deliverable was cut** when the presentation date (2026-12-23) was set; the plan was reorganized into five phases instead. (2) The AI's pre-assessment flagged the "tú" register as a possible G5 problem; Vicente **kept "tú" in the whole product**, assistant included, so the product speaks with one voice, and the question moved to the Wizard of Oz plan (RQ5). (3) Vicente **adopted the no-reply rule** proposed by the AI (10:00 reminder, 18:00 second reminder, alert at 09:00 on the day). (4) With no course API credits, the team chose a **Wizard of Oz demo in Figma** and a documented plan, which the rubric accepts. (5) Vicente reviewed the 18 judgments and **confirmed them** for the team before the version 4 changes. (6) A contrast failure reported by the AI was **rejected** after checking it: it had been measured on anti-aliased pixels of the PNG exports; the design colors pass (see A-01) |  
+| **Verification** | Every judgment of the self-audit cites a screen and an element that were checked on the Figma screens. Contrast ratios were computed from the color variables of the Figma file. Internal links of the README were checked against the files of the repository. **Not tested with users** |  
+  
+---  
+**AI-14 · Version 4 of the interfaces in Figma**  
+  
+| **Field** | **Detail** |  
+| - | - |  
+| **Date** | 2026-12-18 |  
+| **Tool** | Claude (Anthropic), with edit access to the team's Figma file |  
+| **Used by** | Vicente Contreras |  
+| **What was asked** | To create the page *pantallas v4* without changing *pantallas v3*, apply the closed list of changes in `docs/v4-changes.md`, build the prototype flow *Demo asistente*, order the page like the first page of the file, and export the image sheets and the PDF of version 4 |  
+| **What the AI produced** | A copy of the version 3 screens with the prototype relinked to the new page (112 links, 5 starting points); the text changes; six new frames (`M1b` to `M1f`, `D2m`) built from the existing chat bubbles and buttons; the flow *Demo asistente*; and the files `assets/wireframes-hi-fi-v4-*.png` and `docs/wireframes-hi-fi-v4-es.pdf` |  
+| **Decisions** | (1) The new page is named *pantallas v4*, following the names of the existing pages. (2) After trying the demo, Vicente **changed the closed question** from "Responde SÍ o NO" to "Responder SÍ o NO, por favor", because the first wording sounded too direct. (3) Vicente asked to **order the page by rows**, as on the first page of the file (entry, older adult, assistant messages, volunteer, coordination). (4) The correction sheet `D2m` follows the team's existing pattern for sheets (`A1m`, `A6m`): a full screen with the background dimmed. (5) The confirmation after "Prefiero que me llamen" was **not drawn**, and this is declared as a remaining partial of G17 |  
+| **Verification** | Each changed screen was checked visually (no clipped or overlapping text; `M1` was made taller and the action row of `D2` wraps after two issues were found). The prototype links were checked to point to the version 4 page. The prototype has **not yet been walked through on a phone**. **Not tested with users** |  
+  
 ---  
 **3. Artifacts: where AI was used**  
   
@@ -245,7 +270,9 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
 | Interface evolution sheet v2 → v3 (Figma) |  7.2 |  **Yes** |  AI-10, AI-12 |  
 | Interface evolution text in the README |  7.2 |  Yes, English text drafted with the AI |  AI-04, AI-10 |  
 | `docs/screen-names.md` |  5.1 |  Version 2: the team's own work. Version 3 update drafted with the AI |  AI-10 |  
-| README and this log |  1 to 9 |  Yes |  AI-02 to AI-04, AI-07 to AI-12 |  
+| **Hi-fi wireframes v4 (31 screens), image sheets and PDF** |  7.1 |  **Yes**, built in Figma with the AI from the closed list of changes |  AI-14 |  
+| Human-AI documents (`ai-feature.md`, `hai-self-audit.md`, `error-matrix.md`, `autonomy-contract.md`, `heuristic-and-accessibility-evaluation.md`, `wizard-of-oz-plan.md`, `v4-changes.md`) |  8 |  **Yes**, drafted with the AI; judgments confirmed by the team |  AI-13 |  
+| README and this log |  1 to 10 |  Yes |  AI-02 to AI-04, AI-07 to AI-14 |  
   
    
   
