@@ -21,7 +21,7 @@ This feature follows the teacher's feedback on Hito 1: *use the automation of in
 
 | Persona | Need stated in the persona | What the assistant does for them |
 |---|---|---|
-| **Celia Márquez**, 74, low digital level | Not depending on her children; knowing that the errand will really happen | She gets the reminder on WhatsApp, an app she already uses, and answers in her own words, with no menu to learn. If she cannot go, one message is enough: "no voy a alcanzar" |
+| **Celia Márquez**, 74, low digital level | Not depending on her children; knowing that the errand will really happen | She gets the reminder on WhatsApp, an app she already uses, and can answer in her own words, with no menu to learn. *That she will answer this way is a team assumption: the persona only states a low digital level and basic use of her phone. It is research question RQ1 of the [evaluation plan](wizard-of-oz-plan.md).* If she cannot go, one message is enough: "no voy a alcanzar" |
 | **Roberto Pérez**, 67, volunteer | "An ordered, simple way to know whom to help and when" | He finds out whether Celia is coming **before** he leaves home. If she cancels, he is told and has nothing to do (`M2`: "No tienes que hacer nada") |
 | **Andrés Rivera**, 40, municipal coordinator | "I can't rely on volunteers' good memory. I need to see on a screen how many seniors are waiting for help today" | He stops chasing every confirmation by phone and only handles the **exceptions**: cancellations, unclear replies and people who do not answer (`D1`) |
 
@@ -43,6 +43,13 @@ The feature improves the **Delivery & Use** stage of Celia's journey, between ac
 | Scheduled reminder with fixed answers ("Responde 1 para sí, 2 para no") | "1" or "2" | Simple, predictable | Celia answers "ya po, ahí estaré" or "mi hija me lleva otro día". A fixed rule does not understand that, and the reply is lost: the same problem as today's WhatsApp groups |
 | A person calls every older adult | — | Warm and flexible | Does not scale: on our example day, `D1` shows 12 reminders to send. It is the dependency on someone's memory that Andrés wants to remove |
 | **AI assistant (our choice)** | Her own words | Understands free replies in Chilean Spanish and hands over to a person only what it cannot understand | Can misunderstand a reply. That is why the [error matrix](error-matrix.md), the autonomy contract and the [HAI self-audit](hai-self-audit.md) exist |
+
+**Why there are no quick-reply buttons.** On 2026-12-16 the team considered adding WhatsApp quick-reply buttons ("Sí, voy", "No puedo ir", "Hablar con una persona") as the main way to answer. On 2026-12-18 the team decided to keep version 4 without them, for three reasons:
+- Buttons could be drawn in the Figma demo, but the Wizard of Oz sessions, where we will collect real replies, are typed by hand from a WhatsApp account that can only send plain messages (interactive buttons need the WhatsApp Business Platform API). Showing buttons in the demo that we cannot test in the sessions would make the demo promise something we cannot check.
+- When the assistant is unsure, the closed question ("Responder SÍ o NO, por favor") already gives a short, predictable answer, without a new element to learn.
+- What we need to learn first is how older adults answer in their own words (RQ1 of the [evaluation plan](wizard-of-oz-plan.md)). Buttons would hide that.
+
+The decision will be reviewed after the Wizard of Oz sessions.
 
 AI is the right medium because the hard part of the task is **understanding a free reply**. The decision that follows (confirm, warn the volunteer, hand over) stays simple and is limited by the autonomy contract.
 
@@ -73,6 +80,8 @@ The app and the assistant use **"tú"**, the same register as every other screen
 | **Out of scope** | A voice note, a photo, a question about something else | Says what it cannot do and that her club will call her; passes the case to the coordinator | Does it and notifies |
 | **Sensitive data** | An ID number (RUT), a password, a health detail | Does not store it. Asks her to delete the message and repeats "Nunca te pediremos tus claves". Creates an alert **without** the data | Does it and notifies |
 | **Asks for a person** | "PERSONA", "quiero hablar con alguien" | Passes the case to the coordinator, who calls her | Does it alone |
+
+**Replies from the volunteer.** The assistant also reads Roberto's free replies in `M2`: for example, "ok, gracias" is read as *received*. The team kept this from version 4 because Roberto also has a limited digital level, and reading his reply saves the coordinator from checking every notice by phone. His replies only acknowledge a notice. Anything that could change a meeting stays with people: a new day is proposed by him in `B2` and accepted by the older adult (autonomy contract, action 7), and the assistant never changes a time or a place (action 8).
 
 ### 3.3. What the assistant does when it is unsure
 

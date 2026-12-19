@@ -40,6 +40,8 @@ They go on *pantallas v4* next to `M1`, with the same chat layout.
 
 The closed question says **"Responder SÍ o NO, por favor"** instead of "Responde SÍ o NO". The team changed it on 2026-12-18, after trying the demo flow, because the first wording sounded too direct.
 
+After the list was closed, on 2026-12-19, the last assistant line in `M2` was changed from "Cuando haya un día nuevo, te pregunto si te sirve" to **"Si quieres proponerle otro día, puedes hacerlo desde la app."** The old line could be read as the assistant proposing dates, which the [autonomy contract](autonomy-contract.md) does not allow (action 7: the volunteer proposes the new day). The image sheet and the PDF were exported again.
+
 `M1` was made taller (955 px instead of 844 px), like a long screenshot of the chat, because the longer version 4 messages no longer fit.
 
 The orange lines "Nota de diseño · la IA entendió…" stay in `M1`, `M2` and the new frames, for readers of the wireframes. They are not part of the interface.
@@ -57,7 +59,7 @@ The orange lines "Nota de diseño · la IA entendió…" stay in `M1`, `M2` and 
 | ID | Change | Source |
 |---|---|---|
 | V4-20 | New prototype flow **"Demo asistente"**: `M1` → `M1b` → `M1c` → `M1d` → `M1e` → `M1f` → `D1` → `D2` → `D2m`, with a "(Prototipo)" link at the bottom of each message screen that moves to the next case. It is the flow shown in the presentation (Wizard of Oz) | Presentation, [Wizard of Oz plan](wizard-of-oz-plan.md) |
-| V4-21 | Relink the existing flows to the v4 screens (done: 112 links and 5 starting points moved to *pantallas v4*) and test the whole prototype on a phone (pending before the presentation) | Rubric: "navegación completa en dispositivo" |
+| V4-21 | Relink the existing flows to the v4 screens (done: 112 links and 5 starting points moved to *pantallas v4*) and test the whole prototype on a phone (**done on 2026-12-19**: the team walked through the six flows, including *Demo asistente*, on a phone) | Rubric: "navegación completa en dispositivo" |
 
 ## 5. What is not changed, and why
 

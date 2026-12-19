@@ -117,8 +117,8 @@ The Hito 2 version of this repository corrects the Hito 1 deliverables. We recei
 | **Teacher, Hito 1, C1.** The previous step is missing: how the person reaches the app and whether she knows how to ask for help | The main flow now starts earlier, at the first contact: a printed card at the club with a phone number and a QR code (`E0`), welcome (`E1`), name and phone without a password (`E2`) and a call from her club (`E3`) | [4.1](#41-scope-definition), [5.1](#51-navigation-structure), [7.1](#71-high-fidelity-wireframes) |
 | **Teacher, Hito 1, F1.** Good level of English, but at times the presentation was read directly and showed less preparation; improve the timing | For the Hito 2 presentation, each speaker works from short cue phrases instead of reading a full script, and the team runs two timed rehearsals of the 12 minutes (10 of presentation and 2 of pitch) | Hito 2 presentation |
 | **Teacher, for Hito 2.** Use the automation of internal and external confirmations as the base of the AI feature | Automated confirmations by WhatsApp to the older adult (`M1`) and the volunteer (`M2`); the coordinator only sees the exceptions (`D1`, `D2`). We read "external" as messages to the older adult and "internal" as messages to the volunteer and the coordinator (our assumption) | [1.2](#12-our-solution), [4.1](#41-scope-definition), [5.1](#51-navigation-structure) |
-| **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09 to AI-14) | [8](#9-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
-| **Not feedback: a consequence of the changes above (R3).** The navigation flow must cover the whole scope | The navigation flow was redrawn for version 3: the first contact at the start of the main flow, the assistant lane, and `A8m` removed. Every solid arrow matches a link in the Figma prototype | [5.1](#51-navigation-structure) |
+| **Teacher, Hito 1, R2.** Entry AI-05 declares AI in the layout of the Strategy documents, which Hito 1 did not allow | The entry stays as it was declared, with a note about the deduction. New AI use in Hito 2 is declared with its decisions (AI-09 to AI-15) | [9](#9-ai-usage-log), [AI Usage Log](docs/ai-usage-log.md) |
+| **Not feedback: a consequence of the changes above (R3).** The navigation flow must cover the whole scope | The navigation flow was redrawn for version 3 (the first contact at the start of the main flow, the assistant lane, and `A8m` removed) and again for version 4 (the assistant states `M1b`–`M1f`, `D2m` and the *Demo asistente* flow). Every solid arrow matches a link in the Figma prototype | [5.1](#51-navigation-structure) |
 | **Hito 2 requirement.** Audit the AI feature and evaluate the whole product | The HAI self-audit, the error matrix, the autonomy contract and the heuristic and accessibility evaluation produced 17 design changes, applied in **version 4** of the interfaces. The re-audit moved the AI feature from 4 to 13 guidelines met, with 3 partials declared | [7.2](#72-interface-evolution), [8](#8-human-ai-interaction-layer-hito-2) |
 | **Not feedback: a consequence of the changes above.** The Customer Journey Map must show the new touchpoints | The map now shows the printed card with a QR code (`E0`), sign-up without a password and the call from her club (`E1`–`E3`), and the WhatsApp reminders (`M1`). Emotions, goals and pains did not change | [4.2](#42-customer-journey-map) |
 
@@ -332,14 +332,14 @@ The product is a **mobile app** with three sets of screens, one per role, plus *
 2. **Secondary 1. Volunteer and older adult: propose a meeting and close the errand.** `B1` Requests from the network → `B2` Propose a meeting → `B3` My schedule → `C1` Meeting → `C2` How did it go? When the volunteer reports the result (resolved or needs follow-up), `C3` asks Celia to confirm it; either answer leads to `C4` My errands, where "ask again" reopens `A3`.
 3. **Secondary 2. Coordinator: follow up on cases.** `D1` Coordination dashboard ↔ `D2` Case detail. The dashboard lists the requests from every lane and their status, and highlights the cases the assistant passed to a person; in the prototype it has no links to or from the mobile screens.
 
-The **automated confirmations** (`M1` Messages to Celia: proposal, reminder the day before, her free replies; `M2` Messages to Roberto: accepted proposal, cancellation) are not a flow of their own. They are system events inside the flows above, not taps: when Celia replies that she cannot go, the assistant tells Roberto and creates an alert in `D1`, recorded in `D2`.
+The **automated confirmations** (`M1` Messages to Celia: proposal, reminder the day before, her free replies; `M2` Messages to Roberto: accepted proposal, cancellation; and, in version 4, the states `M1b` to `M1f` for an unclear reply, sensitive data, a voice note, the second reminder and a new capability) are not a flow of their own. They are system events inside the flows above, not taps: when Celia replies that she cannot go, the assistant tells Roberto and creates an alert in `D1`, recorded in `D2`.
 
-The **navigation flow** came first: it decided which wireframes to design, with one wireframe for every box. The diagram below is the **version 3** flow. Each role has its own lane, and the automated assistant has a lane of its own for its WhatsApp messages; time runs from top to bottom, and the lanes line up so that you can see what each person sees at the same moment (for example, when Celia sends a request, it appears in the volunteer's list).
+The **navigation flow** came first: it decided which wireframes to design, with one wireframe for every box. The diagram below is the **version 4** flow. Each role has its own lane, and the automated assistant has a lane of its own for its WhatsApp messages; time runs from top to bottom, and the lanes line up so that you can see what each person sees at the same moment (for example, when Celia sends a request, it appears in the volunteer's list).
 
 - **Solid arrows** are things a person taps. **Dashed arrows** are system events, assistant messages or actions by someone else (a proposal arriving, the agenda updating, a reply passed to the coordinator). They are not taps; in Figma, some of them are "(Prototipo)" shortcuts.
-- Every solid arrow matches a link on the Figma page *pantallas v3* (and on *pantallas v4*, which keeps the same links). Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn. **Orange outlines** mark the five starting points of the Figma prototype; they are entry points for testing, not separate flows.
+- Every solid arrow matches a link on the Figma page *pantallas v4*. Back buttons, "Volver al inicio" and the tab bars are listed in the diagram's notes rather than drawn. **Orange outlines** mark the six starting points of the Figma prototype; they are entry points for testing, not separate flows. The sixth, *Demo asistente*, walks through the assistant states (`M1` → `M1b` → … → `M1f` → `D1`) for the Wizard of Oz demo.
 - **Pink boxes** mark the *trust moments*: the screens that announce what an official site will ask for and make clear that the person types their own passwords.
-- **Teal boxes** are the WhatsApp messages of the automated assistant (`M1`, `M2`). **Green dashed boxes** are printed material (`E0`). **Yellow dashed boxes** are outside the wireframes (see the scope): the phone call to the club, the volunteer's and coordinator's sign-up, and the official site that opens outside the app.
+- **Teal boxes** are the WhatsApp messages of the automated assistant (`M1`, `M2` and the states `M1b` to `M1f`). **Green dashed boxes** are printed material (`E0`). **Yellow dashed boxes** are outside the wireframes (see the scope): the phone call to the club, the volunteer's and coordinator's sign-up, and the official site that opens outside the app.
 
 ![Navigation Flow](./assets/navigation-flow-en.png)
 
@@ -433,7 +433,8 @@ The design decisions that carry the most weight:
 - [First contact](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1191&page-id=154%3A673&starting-point-node-id=154%3A1191)
 - [Volunteer (Roberto)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-826&page-id=154%3A673&starting-point-node-id=154%3A826)
 - [Coordinator (Andrés)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-971&page-id=154%3A673&starting-point-node-id=154%3A971)
-- [Demo of the assistant (Wizard of Oz)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1233&page-id=154%3A673&starting-point-node-id=154%3A1233): `M1` → `M1b` → `M1c` → `M1d` → `M1e` → `M1f` → `D1` → `D2` → `D2m`
+- [Day of the meeting (Celia)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1134&page-id=154%3A673&starting-point-node-id=154%3A1134)
+- [Demo of the assistant (Wizard of Oz)](https://www.figma.com/proto/nFXlK3JkbD5MW7fky4NOvt/al-lado-digital__hd?node-id=154-1233&page-id=154%3A673&starting-point-node-id=154%3A1233): `M1` → `M1b` → `M1c` → `M1d` → `M1e` → `M1f` → `D1` → `D2m` → `D2`
 
 All version 4 screens: [high-fi wireframes v4 (PDF)](docs/wireframes-hi-fi-v4-es.pdf)
 Version 3 screens: [high-fi wireframes v3 (PDF)](docs/wireframes-hi-fi-v3-es.pdf)
@@ -553,7 +554,7 @@ In Hito 2 the AI stops being a tool and becomes something we design. This sectio
 
 An assistant sends **WhatsApp messages** about each meeting to the older adult (`M1`) and to the volunteer (`M2`). It understands free replies such as "ya, ahí voy" or "no voy a alcanzar", acts only as the [autonomy contract](#84-autonomy-contract) allows, asks one closed question when it is unsure, and passes to the municipal coordinator anything it cannot handle (`D1`, `D2`). It is not a chat, and it never asks for passwords or health data.
 
-**Why it is needed.** It improves the *Delivery & Use* stage of Celia's journey, between accepting a meeting and the meeting itself, where today coordination is informal and gets lost. Celia replies in her own words in an app she already uses. Roberto knows whether she is coming before he leaves home. Andrés only handles the exceptions.
+**Why it is needed.** It improves the *Delivery & Use* stage of Celia's journey, between accepting a meeting and the meeting itself, where today coordination is informal and gets lost. Celia replies in an app she already uses, and we expect her to answer in her own words (a team assumption, to be checked with the Wizard of Oz plan, RQ1). Roberto knows whether she is coming before he leaves home. Andrés only handles the exceptions.
 
 **Why AI, and not a fixed rule or a person.** A reminder with fixed answers ("responde 1 o 2") does not understand "ya po, ahí estaré" or "mi hija me lleva otro día". A person calling everyone does not scale (12 reminders on our example day). The hard part of the task is understanding a free reply, and that is what the AI does; the decision that follows stays simple and limited.
 
@@ -642,10 +643,10 @@ This section provides direct access to the documents delivered for each project 
 
 ### 5. Structure Documents
 
-- **[Navigation Flow (version 3)](docs/navigation-flow-en.pdf)**
+- **[Navigation Flow (version 4)](docs/navigation-flow-en.pdf)**
   How the older adult, the volunteer and the coordinator move through the screens, and which events connect their lanes
 - **[Screen Name Equivalences](docs/screen-names.md)**
-  English names used in the navigation flow and their Spanish frame names in Figma, for versions 2 and 3
+  English names used in the navigation flow and their Spanish frame names in Figma, for versions 2, 3 and 4
 
 ### 6. Skeleton Documents
 
