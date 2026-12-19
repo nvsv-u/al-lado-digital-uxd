@@ -13,11 +13,11 @@
 | - | - | - | - |  
 | **Member** |  **Role** |  **AI tools used** |  **Artifacts where AI assisted** |  
 | Vicente Contreras |  Project Manager |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account); AI-13 and AI-14 |  
-| Nelson Sandoval |  UX/UI Designer |  Claude (Anthropic) and Gemini (Google) |  AI-01 (Gemini, generic wireframe kit, not used as screens) and the team-level entries AI-02 to AI-10 (shared project account); AI-11 and AI-12 (Claude Code) |  
+| Nelson Sandoval |  UX/UI Designer |  Claude (Anthropic) and Gemini (Google) |  AI-01 (Gemini, generic wireframe kit, not used as screens) and the team-level entries AI-02 to AI-10 (shared project account); AI-11, AI-12 and AI-15 (Claude Code) |  
 | Arturo Rivas |  UX Researcher / Analyst |  Claude (Anthropic) |  Team-level entries AI-02 to AI-10 (shared project account) |  
   
    
-The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11 and AI-12 were run by Nelson Sandoval with Claude Code. AI-13 and AI-14 were run by Vicente Contreras with Claude, with access to the team's Figma file and to the local copy of this repository; the decisions in them were taken by Vicente and the team.  
+The sessions with Claude were run from the team's shared project account, so entries AI-02 to AI-10 are declared at team level and are not split by member. Gemini was used for AI-01. AI-11, AI-12 and AI-15 were run by Nelson Sandoval with Claude Code. AI-13 and AI-14 were run by Vicente Contreras with Claude, with access to the team's Figma file and to the local copy of this repository; the decisions in them were taken by Vicente and the team.  
   
 ---  
 **2. Entries**  
@@ -249,6 +249,18 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
 | **Decisions** | (1) The new page is named *pantallas v4*, following the names of the existing pages. (2) After trying the demo, Vicente **changed the closed question** from "Responde SÍ o NO" to "Responder SÍ o NO, por favor", because the first wording sounded too direct. (3) Vicente asked to **order the page by rows**, as on the first page of the file (entry, older adult, assistant messages, volunteer, coordination). (4) The correction sheet `D2m` follows the team's existing pattern for sheets (`A1m`, `A6m`): a full screen with the background dimmed. (5) The confirmation after "Prefiero que me llamen" was **not drawn**, and this is declared as a remaining partial of G17 |  
 | **Verification** | Each changed screen was checked visually (no clipped or overlapping text; `M1` was made taller and the action row of `D2` wraps after two issues were found). The prototype links were checked to point to the version 4 page. The prototype has **not yet been walked through on a phone**. **Not tested with users** |  
   
+**AI-15 · Review of the Hito 2 repository and closing corrections**  
+  
+| **Field** | **Detail** |  
+| - | - |  
+| **Date** | 2026-12-18 |  
+| **Tool** | Claude Code (Anthropic), with read access to the team's Figma file and edit access to the local copy of this repository |  
+| **Used by** | Nelson Sandoval |  
+| **What was asked** | To review the repository and the version 4 screens against the Hito 2 rubric, to make a plan of the corrections still needed, and to apply in this repository the ones the team approves |  
+| **What the AI produced** | A review of the repository against each rubric criterion and a plan of corrections, kept outside this repository. In this repository, so far: the paragraph "Why there are no quick-reply buttons" in `ai-feature.md` (section 2.3), written from the team's decision. *This entry is updated as the corrections are applied* |  
+| **Decisions** | (1) The team **kept version 4 without quick-reply buttons**, which it had considered on 2026-12-16, and asked to write the reason in `ai-feature.md`. (2) The team **confirmed** that all three members took part in the HAI self-audit and that two members ran the heuristic evaluation independently, as the documents say. (3) The team kept the "Used by" field of this log as it is for now. Still open: whether the heuristic evaluation follows the course workshop's format (the workshop results have not been returned yet), and the team's confirmation of the version 4 behaviour towards the volunteer |  
+| **Verification** | The review checked every internal link of the README and of the documents, and the prototype links and flows on the Figma page *pantallas v4*. The reasons for not using buttons were checked against the Wizard of Oz plan (WhatsApp account, RQ1). **Not tested with users** |  
+  
 ---  
 **3. Artifacts: where AI was used**  
   
@@ -272,7 +284,7 @@ Each decision answers one request of the teacher's Hito 1 feedback. The AI propo
 | `docs/screen-names.md` |  5.1 |  Version 2: the team's own work. Version 3 update drafted with the AI |  AI-10 |  
 | **Hi-fi wireframes v4 (31 screens), image sheets and PDF** |  7.1 |  **Yes**, built in Figma with the AI from the closed list of changes |  AI-14 |  
 | Human-AI documents (`ai-feature.md`, `hai-self-audit.md`, `error-matrix.md`, `autonomy-contract.md`, `heuristic-and-accessibility-evaluation.md`, `wizard-of-oz-plan.md`, `v4-changes.md`) |  8 |  **Yes**, drafted with the AI; judgments confirmed by the team |  AI-13 |  
-| README and this log |  1 to 10 |  Yes |  AI-02 to AI-04, AI-07 to AI-14 |  
+| README and this log |  1 to 10 |  Yes |  AI-02 to AI-04, AI-07 to AI-15 |  
   
    
   
