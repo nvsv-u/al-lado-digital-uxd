@@ -59,7 +59,7 @@ The orange lines "Nota de diseño · la IA entendió…" stay in `M1`, `M2` and 
 | ID | Change | Source |
 |---|---|---|
 | V4-20 | New prototype flow **"Demo asistente"**: `M1` → `M1b` → `M1c` → `M1d` → `M1e` → `M1f` → `D1` → `D2` → `D2m`, with a "(Prototipo)" link at the bottom of each message screen that moves to the next case. It is the flow shown in the presentation (Wizard of Oz) | Presentation, [Wizard of Oz plan](wizard-of-oz-plan.md) |
-| V4-21 | Relink the existing flows to the v4 screens (done: 112 links and 5 starting points moved to *pantallas v4*) and test the whole prototype on a phone (pending before the presentation) | Rubric: "navegación completa en dispositivo" |
+| V4-21 | Relink the existing flows to the v4 screens (done: 112 links and 5 starting points moved to *pantallas v4*) and test the whole prototype on a phone (**done on 2026-12-19**: the team walked through the six flows, including *Demo asistente*, on a phone) | Rubric: "navegación completa en dispositivo" |
 
 ## 5. What is not changed, and why
 
