@@ -44,6 +44,13 @@ The feature improves the **Delivery & Use** stage of Celia's journey, between ac
 | A person calls every older adult | — | Warm and flexible | Does not scale: on our example day, `D1` shows 12 reminders to send. It is the dependency on someone's memory that Andrés wants to remove |
 | **AI assistant (our choice)** | Her own words | Understands free replies in Chilean Spanish and hands over to a person only what it cannot understand | Can misunderstand a reply. That is why the [error matrix](error-matrix.md), the autonomy contract and the [HAI self-audit](hai-self-audit.md) exist |
 
+**Why there are no quick-reply buttons.** On 2026-12-16 the team considered adding WhatsApp quick-reply buttons ("Sí, voy", "No puedo ir", "Hablar con una persona") as the main way to answer. On 2026-12-18 the team decided to keep version 4 without them, for three reasons:
+- Interactive buttons only exist through the WhatsApp Business Platform. Our Wizard of Oz test and our demo use plain WhatsApp messages, so we could not show or test them honestly.
+- When the assistant is unsure, the closed question ("Responder SÍ o NO, por favor") already gives a short, predictable answer, without a new element to learn.
+- What we need to learn first is how older adults answer in their own words (RQ1 of the [evaluation plan](wizard-of-oz-plan.md)). Buttons would hide that.
+
+The decision will be reviewed after the Wizard of Oz sessions.
+
 AI is the right medium because the hard part of the task is **understanding a free reply**. The decision that follows (confirm, warn the volunteer, hand over) stays simple and is limited by the autonomy contract.
 
 ## 3. Behaviour specification
