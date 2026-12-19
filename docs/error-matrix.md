@@ -29,6 +29,7 @@ The assistant reads free replies, so it **will** make mistakes. This matrix list
 |---|---|
 | Reminder sent at the wrong time or to the wrong person | Possible, but it is caused by wrong data in the meeting (time or phone), not by the AI's reading of a reply. The meeting data is entered by the volunteer in `B2` and confirmed by the older adult in `A6`, and the reminder repeats it, so she can see the mistake. It belongs to the heuristic evaluation, not to the AI's error design |
 | The assistant answers a question it should not (medical or legal advice) | Prevented by scope: there is no free chat (README 4.1). Any question goes to E-04 |
+| The assistant misreads a reply from the volunteer | His replies in `M2` only acknowledge a notice ("ok, gracias"). Misreading one changes no meeting: a new day goes through `B2` and the older adult's acceptance (autonomy contract, action 7), and the assistant never changes a time or a place (action 8). See [ai-feature.md](ai-feature.md), section 3.2 |
 
 ## Link to the self-audit
 

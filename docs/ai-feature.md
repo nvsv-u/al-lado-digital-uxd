@@ -81,6 +81,8 @@ The app and the assistant use **"tú"**, the same register as every other screen
 | **Sensitive data** | An ID number (RUT), a password, a health detail | Does not store it. Asks her to delete the message and repeats "Nunca te pediremos tus claves". Creates an alert **without** the data | Does it and notifies |
 | **Asks for a person** | "PERSONA", "quiero hablar con alguien" | Passes the case to the coordinator, who calls her | Does it alone |
 
+**Replies from the volunteer.** The assistant also reads Roberto's free replies in `M2`: for example, "ok, gracias" is read as *received*. The team kept this from version 4 because Roberto also has a limited digital level, and reading his reply saves the coordinator from checking every notice by phone. His replies only acknowledge a notice. Anything that could change a meeting stays with people: a new day is proposed by him in `B2` and accepted by the older adult (autonomy contract, action 7), and the assistant never changes a time or a place (action 8).
+
 ### 3.3. What the assistant does when it is unsure
 
 The assistant handles each reply in one of three bands, depending on how sure it is:
