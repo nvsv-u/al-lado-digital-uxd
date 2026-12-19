@@ -21,7 +21,7 @@ This feature follows the teacher's feedback on Hito 1: *use the automation of in
 
 | Persona | Need stated in the persona | What the assistant does for them |
 |---|---|---|
-| **Celia Márquez**, 74, low digital level | Not depending on her children; knowing that the errand will really happen | She gets the reminder on WhatsApp, an app she already uses, and answers in her own words, with no menu to learn. If she cannot go, one message is enough: "no voy a alcanzar" |
+| **Celia Márquez**, 74, low digital level | Not depending on her children; knowing that the errand will really happen | She gets the reminder on WhatsApp, an app she already uses, and can answer in her own words, with no menu to learn. *That she will answer this way is a team assumption: the persona only states a low digital level and basic use of her phone. It is research question RQ1 of the [evaluation plan](wizard-of-oz-plan.md).* If she cannot go, one message is enough: "no voy a alcanzar" |
 | **Roberto Pérez**, 67, volunteer | "An ordered, simple way to know whom to help and when" | He finds out whether Celia is coming **before** he leaves home. If she cancels, he is told and has nothing to do (`M2`: "No tienes que hacer nada") |
 | **Andrés Rivera**, 40, municipal coordinator | "I can't rely on volunteers' good memory. I need to see on a screen how many seniors are waiting for help today" | He stops chasing every confirmation by phone and only handles the **exceptions**: cancellations, unclear replies and people who do not answer (`D1`) |
 

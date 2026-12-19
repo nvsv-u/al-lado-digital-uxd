@@ -40,6 +40,8 @@ They go on *pantallas v4* next to `M1`, with the same chat layout.
 
 The closed question says **"Responder SÍ o NO, por favor"** instead of "Responde SÍ o NO". The team changed it on 2026-12-18, after trying the demo flow, because the first wording sounded too direct.
 
+After the list was closed, on 2026-12-19, the last assistant line in `M2` was changed from "Cuando haya un día nuevo, te pregunto si te sirve" to **"Si quieres proponerle otro día, puedes hacerlo desde la app."** The old line could be read as the assistant proposing dates, which the [autonomy contract](autonomy-contract.md) does not allow (action 7: the volunteer proposes the new day). The image sheet and the PDF were exported again.
+
 `M1` was made taller (955 px instead of 844 px), like a long screenshot of the chat, because the longer version 4 messages no longer fit.
 
 The orange lines "Nota de diseño · la IA entendió…" stay in `M1`, `M2` and the new frames, for readers of the wireframes. They are not part of the interface.
