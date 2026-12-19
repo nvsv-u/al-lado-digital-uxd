@@ -45,11 +45,11 @@ The feature improves the **Delivery & Use** stage of Celia's journey, between ac
 | **AI assistant (our choice)** | Her own words | Understands free replies in Chilean Spanish and hands over to a person only what it cannot understand | Can misunderstand a reply. That is why the [error matrix](error-matrix.md), the autonomy contract and the [HAI self-audit](hai-self-audit.md) exist |
 
 **Why there are no quick-reply buttons.** On 2026-12-16 the team considered adding WhatsApp quick-reply buttons ("Sí, voy", "No puedo ir", "Hablar con una persona") as the main way to answer. On 2026-12-18 the team decided to keep version 4 without them, for three reasons:
-- Buttons could be drawn in the Figma demo, but the Wizard of Oz sessions, where we will collect real replies, are typed by hand from a WhatsApp account that can only send plain messages (interactive buttons need the WhatsApp Business Platform API). Showing buttons in the demo that we cannot test in the sessions would make the demo promise something we cannot check.
+- Buttons could be drawn in the Figma demo, but the Wizard of Oz sessions, where real replies would be collected, are typed by hand from a WhatsApp account that can only send plain messages (interactive buttons need the WhatsApp Business Platform API). Showing buttons in the demo that we cannot test in the sessions would make the demo promise something we cannot check.
 - When the assistant is unsure, the closed question ("Responder SÍ o NO, por favor") already gives a short, predictable answer, without a new element to learn.
 - What we need to learn first is how older adults answer in their own words (RQ1 of the [evaluation plan](wizard-of-oz-plan.md)). Buttons would hide that.
 
-The decision will be reviewed after the Wizard of Oz sessions.
+The decision would be reviewed after the Wizard of Oz sessions, if the project continues.
 
 AI is the right medium because the hard part of the task is **understanding a free reply**. The decision that follows (confirm, warn the volunteer, hand over) stays simple and is limited by the autonomy contract.
 

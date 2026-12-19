@@ -1,6 +1,6 @@
 # Evaluation Plan for the AI Behaviour (Wizard of Oz)
 
-> **Status:** Hito 2, written on 2026-12-18. This is a **plan**: the sessions have not been run yet. The course has no API credits for this project, so the assistant is simulated by a person (Wizard of Oz). The presentation uses the same simulation and says so openly (section 8).
+> **Status:** Hito 2, written on 2026-12-18. This is a **plan**: it describes how the sessions would run. Hito 2 is the last milestone of the course, so the sessions are not part of it; they are the next step if the project continues. The course has no API credits for this project, so the assistant is simulated by a person (Wizard of Oz). The presentation uses the same simulation and says so openly (section 8).
 
 ## 1. Purpose
 
@@ -90,7 +90,7 @@ Every reply typed by a participant is kept (anonymized) as a **corpus** of real 
 - **Debriefing:** at the end, each participant is told that the assistant was a person, and why one of the messages had a mistake.
 - **In the presentation:** the demo runs on the Figma flow "Demo asistente". The slide and the speaker say: *"The assistant is simulated (Wizard of Oz): its replies are scripted from our error matrix. No AI model is running."*
 
-## 9. Schedule (after Hito 2)
+## 9. Schedule (how the sessions would run, if the project continues)
 
 | Week | Activity |
 |---|---|
