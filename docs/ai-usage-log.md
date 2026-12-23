@@ -3,7 +3,7 @@
    
  **Maintained by:** Nelson Sandoval (UX/UI Designer), who consolidates the declarations of every member  
    
- **Last updated:** 2026-12-18  
+ **Last updated:** 2026-12-22  
 ***How to read this log.*** *Each entry says which AI tool was used, by whom, for what, what it produced and, most importantly,* ***what the team decided to do with the output and why***. *AI output is treated as a draft: nothing in this repository is accepted just because a tool generated it. The decisions can be traced to documents in this repository (benchmark, interface evolution sheet, navigation flow).*  
   
 ---  
@@ -276,6 +276,19 @@ Each Human-AI document drafted with the AI carries at least three decisions of t
 | **Verification** | The review checked every internal link of the README and of the documents, and the prototype links and flows on the Figma page *pantallas v4*. The reasons for not using buttons were checked against the Wizard of Oz plan (WhatsApp account, RQ1). A version was saved in Figma before changing `M2`; the new screen was checked visually, and only the changed line differs in the re-exported sheet. Internal links of the README and the documents were checked again. **Not tested with users** |  
   
 ---  
+**AI-16 · Analysis of the cross-evaluation**  
+  
+| **Field** | **Detail** |  
+| - | - |  
+| **Date** | 2026-12-22 |  
+| **Tool** | Claude (Anthropic), from the team's project |  
+| **Used by** | Vicente Contreras |  
+| **What was asked** | To analyze the heuristic cross-evaluation made by another group (Leonardo Castellón, Héctor Rosales, Cristóbal Ramos) and the teacher's note on it, and to integrate whatever is useful into the repository |  
+| **What the AI produced** | Section 5 of `heuristic-and-accessibility-evaluation.md`: the 10 problems ordered by criticality with the averages rounded, each checked against version 4 (7 already fixed in version 3, 2 partly fixed, 1 open), and six more findings from the individual lists; section 7.1 of `wizard-of-oz-plan.md` with their three usability metrics; a row in README 1.4 and updates to README 8.5 and 8.6 |  
+| **Decisions** | (1) Vicente asked to **integrate the cross-evaluation** into the repository before the delivery. (2) The AI noticed that the other group **evaluated version 2**, not version 3 or 4, because their findings mention `A8m`, the A– / A+ buttons and the bottom bar; so each problem was checked against version 4 instead of being copied as a new problem. (3) The averages were **rounded, not truncated**, and the problems ordered by criticality, as the teacher asked the other group. (4) The SUS questionnaire is kept at its **standard 10 items**, not the five questions the other group suggested, so that the score can be computed. (5) The open problems are recorded as next steps, without changing Figma the day before the delivery. *The "What we do" column was proposed by the AI and must be confirmed by the team* |  
+| **Verification** | Each status was checked against the version 4 screens (the exported sheets and the Figma page *pantallas v4*). The criticality averages were recomputed from the three evaluators' tables. **Not tested with users** |  
+  
+---  
 **3. Artifacts: where AI was used**  
   
 |  |  |  |  |  
@@ -297,8 +310,8 @@ Each Human-AI document drafted with the AI carries at least three decisions of t
 | Interface evolution text in the README |  7.2 |  Yes, English text drafted with the AI |  AI-04, AI-10 |  
 | `docs/screen-names.md` |  5.1 |  Version 2: the team's own work. Version 3 update drafted with the AI |  AI-10 |  
 | **Hi-fi wireframes v4 (31 screens), image sheets and PDF** |  7.1 |  **Yes**, built in Figma with the AI from the closed list of changes |  AI-14 |  
-| Human-AI documents (`ai-feature.md`, `hai-self-audit.md`, `error-matrix.md`, `autonomy-contract.md`, `heuristic-and-accessibility-evaluation.md`, `wizard-of-oz-plan.md`, `v4-changes.md`) |  8 |  **Yes**, drafted with the AI; judgments confirmed by the team |  AI-13 |  
-| README and this log |  1 to 10 |  Yes |  AI-02 to AI-04, AI-07 to AI-15 |  
+| Human-AI documents (`ai-feature.md`, `hai-self-audit.md`, `error-matrix.md`, `autonomy-contract.md`, `heuristic-and-accessibility-evaluation.md`, `wizard-of-oz-plan.md`, `v4-changes.md`) |  8 |  **Yes**, drafted with the AI; judgments confirmed by the team |  AI-13, AI-15, AI-16 |  
+| README and this log |  1 to 10 |  Yes |  AI-02 to AI-04, AI-07 to AI-16 |  
   
    
   

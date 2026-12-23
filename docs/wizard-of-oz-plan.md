@@ -83,6 +83,18 @@ The wizard answers only with these messages. They are the same messages designed
 
 Every reply typed by a participant is kept (anonymized) as a **corpus** of real Chilean replies. A real assistant would later need it to set its confidence threshold.
 
+### 7.1. Usability of the app (from the cross-evaluation)
+
+The measures above test the assistant. The group that cross-evaluated our product proposed three classic usability metrics for the **app**, with test cases set in our context ([heuristic and accessibility evaluation](heuristic-and-accessibility-evaluation.md), section 5). We add them to the same sessions, on the version 4 prototype in Figma:
+
+| Metric | Test case | How it is measured |
+|---|---|---|
+| **Effectiveness:** task completion rate | Ask for in-person help to book a doctor's appointment: from Home (`A1`), choose the errand, morning or afternoon, check the summary and send it (`A5`) | 1 if she reaches `A5` without outside help, 0 if she gives up or cannot finish. Rate = completed / attempted |
+| **Efficiency:** task time | Review and accept the volunteer's proposal: from `A6`, check the verified badge, the day and the place, and accept until `A7` | End time − start time, only for completed tasks |
+| **Satisfaction:** System Usability Scale (SUS) | After asking for help, accepting the meeting and seeing the official-site notice in `A8` | The standard 10-item SUS questionnaire, read aloud in plain Spanish, 1 to 5 Likert scale |
+
+The cross-evaluation suggested about five questions; we keep the standard 10 items so that the SUS score can be computed and compared.
+
 ## 8. Ethics and transparency
 
 - **Informed consent** in writing, in plain Spanish, read aloud. It says that a person will answer some messages, that the data is fictitious and that the participant can stop at any time.

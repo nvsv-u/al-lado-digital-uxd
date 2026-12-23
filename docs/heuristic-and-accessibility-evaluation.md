@@ -1,6 +1,6 @@
 # Heuristic and Accessibility Evaluation (whole product)
 
-> **Status:** Hito 2, closed on 2026-12-18. It evaluates version 3 of the screens. Every finding is linked to a version 4 change or to a written reason for not changing it (section 4).
+> **Status:** Hito 2. The team's evaluation (sections 1 to 4) evaluates version 3 of the screens; every finding is linked to a version 4 change or to a written reason for not changing it. Section 5 adds the **cross-evaluation** made by another group of the course on version 2, received on 2026-12-22, and checks each of its problems against version 4.
 
 ## 1. Scope and method
 
@@ -13,7 +13,7 @@
 **Heuristic evaluation.** We use Nielsen's 10 usability heuristics, as in the course workshop.
 - Two members inspected the flows independently; we then merged the findings.
 - We agreed on one severity per finding: 0 = not a problem, 1 = cosmetic, 2 = minor, 3 = major, 4 = catastrophic.
-- There was **no cross-evaluation** by another group, so this is the team's own evaluation.
+- Another group of the course also evaluated the product (cross-evaluation, section 5). They worked on version 2, the Hito 1 screens, independently from us.
 
 **Accessibility review.** We checked the WCAG 2.2 level AA criteria that static screens can show: contrast of text and of interface components, use of color, target size, text alternatives and plain language.
 - Contrast was **computed** from the color variables of the Figma file (`color/tinta`, `color/tenue`, `color/acento`, etc.) with the WCAG formula, not estimated by eye.
@@ -68,3 +68,43 @@
 | H-10 | 1 | **Not changed** | Out of scope: what the municipality verifies is still undefined (README 4.1) |
 | A-08 | — | Change | V4-18: the current step in `C4` is also marked in bold and with a dot |
 | A-07 | — | Change | V4-14: an answer for voice notes that hands the case to a person |
+
+## 5. Cross-evaluation by another group
+
+**Who and what.** Leonardo Castellón, Héctor Rosales and Cristóbal Ramos evaluated *Al Lado Digital* with Nielsen's heuristics (course activity *Pruebas Heurísticas*, teacher Jaime Díaz). Each one made an individual list; together they merged it into 10 problems, rated each one by **criticality = severity (0–4) + frequency (0–4)**, averaged the three ratings and proposed solutions for the 5 most critical. They also proposed three usability metrics, which we added to the [evaluation plan](wizard-of-oz-plan.md), section 7.
+
+**Which version.** They evaluated **version 2** (Hito 1): their findings mention screen `A8m`, the A– / A+ buttons, the bottom bar with *Ayuda*, the calendar and the small *Cambiar* links, which no longer exist since version 3. So we checked each problem against **version 4**, the current one.
+
+### 5.1. Their 10 problems, by criticality
+
+Criticality is the average of the three evaluators, **rounded** to one decimal (their document truncated it). ★ marks their top 5, the ones with a proposed solution.
+
+| ID | Problem (their wording, summarized) | Heuristic | Criticality (avg) | Status in version 4 | What we do |
+|---|---|---|---|---|---|
+| 1 ★ | Inconsistent and duplicated back controls: *Volver*, *Anterior*, *Mi agenda*, *Volver al inicio*; two back controls in the request steps | Consistency and standards | 5.7 | **Partly fixed in v3.** The duplicated *Anterior* button was removed; every screen has one back control at the top left. The label still names the destination on two volunteer screens (*Mi agenda* in `C1`, *Inicio* in `C4`) | Kept: naming the destination tells the person where they go. Use one label, *Volver*, if the project continues |
+| 3 ★ | *Cambiar* shown as a small underlined link instead of a button | Consistency and standards | 5.7 | **Fixed in v3.** `A4` has the secondary button *Cambiar algo* | — |
+| 7 ★ | *Solicitud enviada* (`A5`) only offers *Volver al inicio*: the request cannot be seen, edited or cancelled | User control and freedom | 5.3 | **Open.** `A5` still has one action. The request does appear on Home (`A1`, *Lo que tienes pendiente*) and Celia can call a person from there, but there is no *Ver mi solicitud* or *Cancelar solicitud* | **Next step:** their solution, *Ver mi solicitud* and *Cancelar solicitud* with a confirmation, in `A5` |
+| 10 ★ | *Hoy es tu encuentro* (`A8`) shows the in-person steps as a sequence with status (step 3 highlighted), as if the app knew the progress | Match between system and the real world | 5.3 | **Fixed in v3 for `A8`**, which no longer shows steps. The same pattern remains on the **volunteer's** screen `C1`, where step 3 (*Celia escribe su clave*) is highlighted in orange | Kept in `C1`: the highlight marks the most important step, not progress. Draw the three steps with the same style if the project continues |
+| 8 ★ | `D2` shows the state *Encuentro confirmado* with the main button *Confirmar encuentro* | Visibility of system status | 5.0 | **Fixed in v3.** `D2` only shows the actions that match the state (*Buscar otro día*, *Reasignar*, *Corregir lo que entendió*, and *Registrar cierre* disabled until Celia confirms) | — |
+| 6 | Past days only crossed out in gray; multi-day selection explained in small text (`A3`) | Visibility of system status | 4.7 | **Fixed in v3.** `A3` asks one question, morning or afternoon; days are pre-set | — |
+| 2 | Redundant navigation: *Mis ayudas* as a card and a tab; *Ayuda* tab opens the same sheet as *Hablar con una persona* | Consistency and standards | 4.3 | **Fixed in v3.** The older adult's bottom bar was removed; Home has three actions | — |
+| 4 | Dense notice before the official site (`A8m`) | Aesthetic and minimalist design | 4.0 | **Fixed in v3.** `A8m` was merged into `A8`: one card says which page opens and what it asks for | — |
+| 9 | Labels shaped like buttons that cannot be tapped (*Cédula*, *Celular con batería*, *Tus claves*) in `A7` | Consistency and standards | 4.0 | **Fixed in v3.** `A7` says it in one line of text: "Lleva tu cédula y tu celular." | — |
+| 5 | *A–* and *A+* buttons with no label (`A1`) | Recognition rather than recall | 3.7 | **Fixed in v3.** The buttons were removed: text is large by default | — |
+
+**Result:** of their 10 problems, **7 were already fixed in version 3**, before we received the evaluation, 2 are partly fixed and 1 is open. Two independent evaluations reaching the same problems supports the version 3 simplification.
+
+### 5.2. Other findings from their individual lists
+
+These were not in their final 10, but they still apply to version 4.
+
+| Finding | Evaluator | Status in version 4 | What we do |
+|---|---|---|---|
+| In `D1`, *Requiere seguimiento* looks the same as *Propuesta por aceptar*, although it is more urgent | Cristóbal Ramos | **Open.** Both use the solid outline style | Next step: give urgent states their own style (it also helps A-03, use of color) |
+| *Algo no parece seguro: llamar a coordinación* is a small underlined link at the bottom of `C1` | Cristóbal Ramos | **Open** | Next step: make it a secondary button |
+| *Reasignar: devolver a la lista* in `D2` is hard to undo and does not ask for confirmation | Héctor Rosales | **Open** | Next step: a confirmation step, consistent with the [autonomy contract](autonomy-contract.md) |
+| Date and time formats change between screens ("Jue 22", "Jueves 22 de octubre, 15:00", "19 oct · 10:02") | Leonardo Castellón | **Partly.** The older adult's screens use the long format; the coordinator's history uses the short one | Kept on purpose for the coordinator's history, where space is short |
+| No error or failure states are designed | Leonardo Castellón | **Partly fixed in v4** for the assistant (`M1b` to `M1e`, see the [error matrix](error-matrix.md)). App failures (no connection, the official site is down) are still not drawn | Next step |
+| The font shows the zero with a slash in times and dates | Cristóbal Ramos | **Not changed** | The slashed zero is a feature of *Atkinson Hyperlegible*, chosen for low-vision readers so that 0 and O are not confused |
+
+**Teacher's note on their work:** the process was complete and their top 5 was well chosen; the teacher asked them to order the problems by criticality and to round the averages. We applied both in table 5.1.
